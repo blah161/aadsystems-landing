@@ -2389,7 +2389,7 @@ Read Paper →
     Financial verification engine
   </div>
 </div>
-<div class="card product aegon" onclick="openArbModal()" style="cursor:pointer; background: linear-gradient(180deg, rgba(176,255,207,0.08), rgba(255,255,255,0.02));">
+<div class="card product aegon" style="background: linear-gradient(180deg, rgba(176,255,207,0.08), rgba(255,255,255,0.02));">
 
   <div class="product-label">FINANCIAL SYSTEMS</div>
 
@@ -2427,14 +2427,9 @@ Read Paper →
   <p style="color:var(--faint); font-size:0.85rem;">
     Example: Put-Call parity violation → constructed hedge trade
   </p>
-<p style="
-  margin-top:10px;
-  color:var(--accent);
-  font-size:1.1rem;
-  font-weight:600;
-">
-  Click to view live arbitrage detection →
-</p>
+<button type="button" onclick="openArbModal()" aria-haspopup="dialog" aria-controls="arb-modal" style="display:block;width:100%;box-sizing:border-box;margin:14px 0 8px;padding:12px 14px;border:1px solid #b0ffcf;border-radius:8px;background:#b0ffcf;color:#10252b;font:inherit;font-size:1.1rem;font-weight:700;text-align:center;cursor:pointer;">
+  Explore Deterministic Arbitrage Construction →
+</button>
 
   <div class="links" style="margin-top:10px;">
 <a href="https://aegon-pricing.onrender.com/" target="_blank">Application</a>
@@ -3985,8 +3980,28 @@ document.querySelectorAll(".section, .card").forEach(el => {
 });
 </script>
 <script>
+function arbReferenceResult(scenario){
+ const strike=4500,forward=4505,put=95,call=scenario==="violation"?120:100;
+ const required=forward-strike,observed=call-put,discrepancy=observed-required;
+ return {strike,forward,put,call,required,observed,discrepancy,initialCredit:observed,terminalPayoff:strike-forward};
+}
+function renderArbReference(){
+ const result=arbReferenceResult(document.getElementById("arb-scenario").value);
+ const fmt=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+ for(const key of ["strike","forward","call","put","required","observed","discrepancy","initialCredit","terminalPayoff"]){
+   document.getElementById("arb-"+key).textContent=fmt(result[key]);
+ }
+ const violation=result.discrepancy>0;
+ document.getElementById("arb-status").textContent=violation?"Invariant violation detected":"Pricing invariant satisfied";
+ document.getElementById("arb-hedge").hidden=!violation;
+ document.getElementById("arb-consistent").hidden=violation;
+ document.getElementById("arb-net").textContent=fmt(result.initialCredit+result.terminalPayoff);
+}
 function openArbModal(){
-  document.getElementById("arb-modal").style.display = "flex";
+ const modal=document.getElementById("arb-modal");
+ document.getElementById("arb-scenario").value="violation";
+ renderArbReference();
+ if(!modal.open)modal.showModal();
 }
 
 function openSigmaModal(){
@@ -3998,84 +4013,54 @@ function closeSigmaModal(){
 }
 
 function closeArbModal(){
-  document.getElementById("arb-modal").style.display = "none";
+  document.getElementById("arb-modal").close();
 }
 
 
 </script>
 <!-- AEGON PRICING ARBITRAGE MODAL -->
-<div id="arb-modal" onclick="closeArbModal()" style="
-  position:fixed;
-  inset:0;
-  background:rgba(5,10,25,0.85);
-  backdrop-filter:blur(6px);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:2000;
-">
-
-<div onclick="event.stopPropagation()" style="
-    max-width:520px;
-    width:90%;
-    background:#050a18;
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:22px;
-    box-shadow:0 0 40px rgba(176,255,207,0.15);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  ">
-
-    <div style="color:var(--accent2); margin-bottom:12px;">
-      ARBITRAGE DETECTED — STRUCTURAL VIOLATION
+<style>
+#arb-modal::backdrop{background:rgba(5,10,25,.85);backdrop-filter:blur(6px)}
+#arb-modal [hidden]{display:none!important}
+#arb-modal dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;margin:14px 0}
+#arb-modal dt,#arb-modal dd{margin:0}
+#arb-modal dd{text-align:right;font-variant-numeric:tabular-nums}
+#arb-modal button:focus-visible,#arb-modal select:focus-visible{outline:2px solid #b0ffcf;outline-offset:3px}
+</style>
+<dialog id="arb-modal" aria-labelledby="arb-title" style="box-sizing:border-box;width:calc(100% - 32px);max-width:620px;max-height:calc(100% - 32px);overflow:auto;margin:auto;background:#101d28;color:var(--text);border:1px solid #719b8e;border-radius:12px;padding:clamp(16px,4vw,26px);box-shadow:0 0 40px rgba(176,255,207,.15);">
+  <p style="color:#b0ffcf;font-size:.8rem;letter-spacing:.08em;margin:0 0 8px;">AEGON PRICING · MATHEMATICAL DEMONSTRATION</p>
+  <h2 id="arb-title" style="font-size:1.45rem;margin:0 0 12px;">Deterministic Arbitrage Construction</h2>
+  <label for="arb-scenario" style="display:block;font-weight:600;margin-bottom:6px;">Select a reference scenario</label>
+  <select id="arb-scenario" onchange="renderArbReference()" style="box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #719b8e;border-radius:6px;background:#142b30;color:var(--text);">
+    <option value="consistent">Consistent pricing structure</option>
+    <option value="violation" selected>Put-call parity violation</option>
+  </select>
+  <dl style="color:var(--muted);">
+    <dt>Strike price</dt><dd id="arb-strike"></dd>
+    <dt>Forward delivery price</dt><dd id="arb-forward"></dd>
+    <dt>Call premium</dt><dd id="arb-call"></dd>
+    <dt>Put premium</dt><dd id="arb-put"></dd>
+    <dt>Required parity difference (F − K)</dt><dd id="arb-required"></dd>
+    <dt>Observed premium difference (C − P)</dt><dd id="arb-observed"></dd>
+  </dl>
+  <section aria-live="polite" style="border-top:1px solid var(--line);padding-top:14px;">
+    <p style="margin:0;color:var(--muted);">Structural pricing discrepancy</p>
+    <p style="color:#b0ffcf;font-size:1.7rem;font-weight:700;margin:3px 0 8px;"><span id="arb-discrepancy"></span> points</p>
+    <strong id="arb-status"></strong>
+    <div id="arb-hedge" style="margin-top:12px;">
+      <p style="margin:0 0 6px;font-weight:600;">Constructed hedge</p>
+      <ul style="padding-left:22px;margin:0 0 10px;"><li>Sell call</li><li>Buy put</li><li>Enter long forward at the stated delivery price</li></ul>
+      <dl><dt>Initial premium credit</dt><dd id="arb-initialCredit"></dd><dt>Constant terminal payoff</dt><dd id="arb-terminalPayoff"></dd></dl>
+      <p style="color:#b0ffcf;font-weight:700;">Model-implied net gain: <span id="arb-net"></span> points</p>
     </div>
-
-    <div style="font-size:0.9rem; color:var(--muted); line-height:1.5;">
-
-      Underlying: SPX  
-      Spot: 4500  
-
-      <br><br>
-
-      Call (K=4500): 120  
-      Put (K=4500): 95  
-      Forward Implied: 4505  
-
-      <br><br>
-
-      <span style="color:var(--accent2);">
-        Invariant Violation: Put-Call Parity mismatch
-      </span>
-
-      <br><br>
-
-      Suggested Trade:
-      <br>
-      • Buy Put  
-      • Sell Call  
-      • Buy Underlying  
-
-      <br><br>
-
-      Expected Outcome:
-      <br>
-      → Risk-free convergence to invariant structure
-
-    </div>
-
-    <div style="margin-top:18px; text-align:right;">
-      <button onclick="closeArbModal()" style="
-        padding:6px 12px;
-        border:1px solid var(--line);
-        background:none;
-        color:var(--text);
-        border-radius:6px;
-        cursor:pointer;
-      ">Close</button>
-    </div>
-
+    <p id="arb-consistent" hidden>No put-call parity discrepancy identified in this reference scenario.</p>
+  </section>
+  <p style="font-size:.83rem;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;">Illustrative reference prices only. Assumes matched European options and forward with the same underlying, maturity and units, unit discount factor, zero initial forward value, and frictionless execution with no costs or margin constraints. Not live market data, an executable quote or a guaranteed real-world return.</p>
+  <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+    <a href="https://aegon-pricing.onrender.com/" target="_blank" rel="noopener">Open AEGON Pricing →</a>
+    <button type="button" onclick="closeArbModal()" style="font:inherit;padding:8px 14px;border:1px solid #719b8e;border-radius:6px;background:none;color:var(--text);cursor:pointer;">Close</button>
   </div>
-</div>
+</dialog>
 
 <!-- SIGMA RUNTIME MODAL -->
 <div id="sigma-modal" onclick="closeSigmaModal()" style="
