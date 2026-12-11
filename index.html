@@ -303,7 +303,9 @@ header h2{
   opacity:0.85;
 }
 .status-strip{
-  max-width:520px;
+  box-sizing:border-box;
+  width:100%;
+  max-width:700px;
   margin-top:18px;
   padding:12px 14px;
 
@@ -333,10 +335,36 @@ header h2{
 }
 
 .status-row{
-  display:flex;
-  justify-content:space-between;
-  padding:6px 0;
+  display:grid;
+  grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr);
+  column-gap:20px;
+  align-items:start;
+  padding:8px 0;
   border-bottom:1px solid var(--line);
+}
+
+.status-row > span{
+  min-width:0;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+
+.status-row > .status{
+  text-align:right;
+}
+
+.status-row:last-child{
+  border-bottom:0;
+}
+
+@media (max-width:540px){
+  .status-row{
+    grid-template-columns:minmax(0, 1fr);
+    row-gap:2px;
+  }
+  .status-row > .status{
+    text-align:left;
+  }
 }
 
 .status{
