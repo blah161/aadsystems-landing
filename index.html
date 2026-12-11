@@ -2445,8 +2445,8 @@ Read Paper →
   background:linear-gradient(180deg, rgba(176,255,207,0.08), rgba(255,255,255,0.02));
   box-shadow:0 0 24px rgba(176,255,207,0.12);
 ">
-  <div class="product-label">FINANCIAL ENGINEERING · RESEARCH</div>
-  <h4>AEGON Real Estate <span class="badge">Research Paper</span></h4>
+  <div class="product-label">INSTITUTIONAL REAL ESTATE ENGINEERING</div>
+  <h4>AEGON Real Estate <span class="badge">Live</span></h4>
 
   <p>
     A mathematical architecture for discovering, synthesizing, optimizing and
@@ -2462,7 +2462,7 @@ Read Paper →
   </p>
 
   <div class="product-tag">
-    Financial structuring + optimization engine · Application research
+    Financial structuring + optimization engine · Deployed application
   </div>
 
   <p style="color:var(--faint); font-size:0.85rem; margin-top:10px;">
@@ -2703,13 +2703,18 @@ Prevents drift, inconsistency, and misinterpretation across market regimes.
 <div class="status-strip">
 
   <div class="status-row">
-    <span>Compiler Systems</span>
+    <span>Standalone Compiler Systems</span>
     <span class="status active" data-site-count="compilers">INDEXING</span>
   </div>
 
   <div class="status-row">
-    <span>Application Systems</span>
+    <span>Application Systems (Catalogue)</span>
     <span class="status active" data-site-count="applications">INDEXING</span>
+  </div>
+
+  <div class="status-row">
+    <span>Commercial AEGON Portfolio</span>
+    <span class="status active" data-site-count="aegon">INDEXING</span>
   </div>
 
   <div class="status-row">
@@ -2936,11 +2941,11 @@ ultimately become operational software.
   <span class="status dev" data-system-status="VERIX Compiler">DEVELOPMENT</span>
 </div>
 <div class="status-row">
-  <span>Compiler Systems</span>
+  <span>Standalone Compiler Systems</span>
   <span class="status active" data-site-count="compilers">INDEXING</span>
 </div>
 <div class="status-row">
-  <span>Application Systems</span>
+  <span>Application Systems (Catalogue)</span>
   <span class="status active" data-site-count="applications">INDEXING</span>
 </div>
 <div class="status-row">
@@ -2979,7 +2984,7 @@ ultimately become operational software.
         <td class="status-active">ONLINE</td>
       </tr>
 
-      <tr data-system-kind="application" data-system-href="#systems" data-system-description="Infrastructure">
+      <tr data-system-kind="application" data-system-portfolio="aegon" data-system-href="https://aegon-core.onrender.com/" data-system-description="Infrastructure">
         <td>AEGON Core</td>
         <td class="status-active">ONLINE</td>
       </tr>
@@ -3010,8 +3015,18 @@ ultimately become operational software.
       </tr>
 
     
-      <tr data-system-kind="application" data-system-href="#who-this-is-for" data-system-description="Finance / trading">
+      <tr data-system-kind="application" data-system-portfolio="aegon" data-system-href="https://aegon-pricing.onrender.com/" data-system-description="Finance / trading">
         <td>AEGON Pricing</td>
+        <td class="status-active">ONLINE</td>
+      </tr>
+
+      <tr data-system-kind="application" data-system-portfolio="aegon" data-system-href="https://aegon-real-estate.onrender.com/demo.html" data-system-description="Institutional real estate finance">
+        <td>AEGON Real Estate</td>
+        <td class="status-active">ONLINE</td>
+      </tr>
+
+      <tr data-system-kind="application" data-system-portfolio="aegon" data-system-href="https://aegon-financial-engineering.onrender.com/demo.html" data-system-description="Institutional financial engineering">
+        <td>AEGON Financial Engineering</td>
         <td class="status-active">ONLINE</td>
       </tr>
 
@@ -3909,22 +3924,23 @@ function readAADCatalog(doc, sourceURL) {
     if (!name || !['compiler','application'].includes(kind)) continue;
     let href=new URL(row.dataset.systemHref || '#systems-console',source).href;
     if (!/^https?:/.test(href)) href=new URL('#systems-console',source).href;
-    systems.set(name,{name,kind,status,href,description:row.dataset.systemDescription || kind,
+    systems.set(name,{name,kind,status,href,portfolio:row.dataset.systemPortfolio || "",description:row.dataset.systemDescription || kind,
       active:['ONLINE','ACTIVE','OPERATIONAL'].includes(status)});
   }
   return {papers:[...papers.values()],systems:[...systems.values()]};
 }
 function aadCounts(catalog) {
-  const count = kind => { const all=catalog.systems.filter(s=>s.kind===kind); return {total:all.length,active:all.filter(s=>s.active).length}; };
-  return {papers:catalog.papers.length,compilers:count('compiler'),applications:count('application')};
+  const count = predicate => { const all=catalog.systems.filter(predicate); return {total:all.length,active:all.filter(s=>s.active).length}; };
+  return {papers:catalog.papers.length,compilers:count(s=>s.kind==='compiler'),applications:count(s=>s.kind==='application'),aegon:count(s=>s.kind==='application' && s.portfolio==='aegon')};
 }
 function updateSiteCounts(){
   const catalog=readAADCatalog(document,window.location.href);
   const counts=aadCounts(catalog);
   document.querySelectorAll('[data-site-count]').forEach(el=>{
     const key=el.dataset.siteCount;
-    el.textContent=key==='papers' ? counts.papers+' PUBLISHED' :
-      counts[key].active+' ACTIVE / '+counts[key].total+' TOTAL';
+    el.textContent=key==='papers' ? counts.papers+' LINKED PDFs' :
+      key==='aegon' ? counts.aegon.active+' OF '+counts.aegon.total+' DEPLOYED' :
+      counts[key].active+' ACTIVE / '+counts[key].total+' CATALOGUED';
   });
   const systems=new Map(catalog.systems.map(s=>[s.name,s]));
   document.querySelectorAll('[data-system-status]').forEach(el=>{
