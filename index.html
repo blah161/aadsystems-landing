@@ -3833,7 +3833,8 @@ Deterministic verification engine ensuring structural correctness of execution l
     <div class="card" style="padding:28px 32px; border:1px solid rgba(138,180,255,0.25);">
       <h3 style="margin:0 0 12px; color:#ffffff; text-transform:none; letter-spacing:-0.02em; font-size:1.5rem;">AAD Systems Research Bibliography</h3>
       <p>A subject-organized reference to the mathematical, physical, and computational research underlying AAD Systems, with direct links to individual papers.</p>
-      <div class="links"><a href="research_bibliography.html">Browse Research Bibliography →</a></div>
+      <div class="links"><a href="research_bibliography.html">Browse Research Bibliography →</a>
+        <a href="papers/semantic_field_theory.html" data-paper-title="Semantic Field Theory: A Cohomological Field Theory of Meaning over Structured Spaces" data-paper-group="Mathematics" data-paper-tags="Semantics|Cohomology|Descent" data-paper-meta="Semantic fields · cohomology · descent" target="_blank" rel="noopener noreferrer">Semantic Field Theory →</a></div>
     </div>
   </section>
 
@@ -3932,7 +3933,7 @@ setInterval(updateClock,1000);
 updateClock();
 
 // AAD catalog: index.html is the source of paper links, metadata and system status.
-// First appearance defines order; duplicate local PDF URLs are one paper.
+// First appearance defines order; duplicate local paper URLs are one paper.
 function readAADCatalog(doc, sourceURL) {
   const source = new URL(sourceURL);
   const isSite = u => u.origin === source.origin ||
@@ -3941,13 +3942,16 @@ function readAADCatalog(doc, sourceURL) {
   const papers = new Map();
   for (const link of doc.querySelectorAll('a[href]')) {
     let u; try { u = new URL(link.getAttribute('href'), source); } catch { continue; }
-    if (!isSite(u) || !/^https?:$/.test(u.protocol) || !/\/papers\/.+\.pdf$/i.test(u.pathname)) continue;
+    if (!isSite(u) || !/^https?:$/.test(u.protocol)) continue;
+    const isPDF = /\/papers\/.+\.pdf$/i.test(u.pathname);
+    const isRegisteredHTML = /\/papers\/.+\.html$/i.test(u.pathname) && !!link.dataset.paperTitle;
+    if (!isPDF && !isRegisteredHTML) continue;
     const key = u.pathname; // case-sensitive Git filenames; ignore query/hash
     const href = new URL(u.pathname,source).href;
     const card = link.closest('.card, article');
     const heading = card && card.querySelector('.card-title,h3,h4');
     const fallback = normalizeText(heading && heading.textContent) ||
-      decodeURIComponent(u.pathname.split('/').pop()).replace(/\.pdf$/i,'').replace(/_/g,' ');
+      decodeURIComponent(u.pathname.split('/').pop()).replace(/\.(pdf|html)$/i,'').replace(/_/g,' ');
     const previous = papers.get(key);
     const d = link.dataset;
     if (!previous || (d.paperTitle && !previous.explicit)) {
@@ -3981,7 +3985,7 @@ function updateSiteCounts(){
   const counts=aadCounts(catalog);
   document.querySelectorAll('[data-site-count]').forEach(el=>{
     const key=el.dataset.siteCount;
-    el.textContent=key==='papers' ? counts.papers+' LINKED PDFs' :
+    el.textContent=key==='papers' ? counts.papers+' LINKED PAPERS' :
       key==='aegon' ? counts.aegon.active+' OF '+counts.aegon.total+' DEPLOYED' :
       counts[key].active+' ACTIVE / '+counts[key].total+' CATALOGUED';
   });
