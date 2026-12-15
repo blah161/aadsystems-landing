@@ -1093,6 +1093,57 @@ header h2{
   }
 }
 
+  
+/* Homepage hero only */
+.aad-home-hero{
+  box-sizing:border-box; max-width:900px; padding:24px clamp(16px,3vw,28px);
+  border:1px solid var(--line); border-radius:16px;
+  background:linear-gradient(180deg,#111827,#0e1322);
+}
+.aad-home-hero .aad-home-brand{
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:12px; padding-bottom:22px; border-bottom:1px solid var(--line);
+}
+.aad-home-hero .aad-home-brand-name{font-size:1.3rem;font-weight:650;}
+.aad-home-hero .aad-home-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;}
+.aad-home-hero .aad-home-nav a{color:var(--muted);}
+.aad-home-hero .aad-home-intro{padding-top:36px;}
+.aad-home-hero .aad-home-kicker{
+  color:var(--accent2); font-size:.78rem; letter-spacing:.035em;
+  text-transform:uppercase; margin:0 0 12px; font-weight:500;
+}
+.aad-home-hero h1{font-size:clamp(1.8rem,3.3vw,2.9rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 14px;}
+.aad-home-hero .aad-home-subtitle{font-size:clamp(1rem,1.7vw,1.2rem);color:#b8c9e4;margin:0 0 12px;}
+.aad-home-hero .aad-home-description{max-width:780px;margin:0;color:var(--muted);}
+.aad-home-hero .aad-home-diagram{display:block;width:100%;height:auto;margin:36px auto 22px;}
+.aad-home-hero .aad-home-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.aad-home-hero .aad-home-actions a{
+  display:inline-flex;padding:10px 18px;border-radius:24px;border:1px solid var(--line);
+  font-weight:550;font-size:.92rem;color:var(--text);
+}
+.aad-home-hero .aad-home-actions .aad-home-primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent;color:#0b1020;
+}
+.aad-home-hero .aad-home-commercial{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);}
+.aad-home-hero .aad-home-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.aad-home-hero .aad-home-product{
+  display:flex;flex-direction:column;gap:3px;padding:13px 15px;color:var(--text);
+  border:1px solid var(--line);border-radius:9px;transition:border-color .2s ease,background .2s ease;
+}
+.aad-home-hero .aad-home-product strong{font-size:1rem;font-weight:550;}
+.aad-home-hero .aad-home-product span{font-size:.88rem;color:#b8c9e4;}
+.aad-home-hero .aad-home-product:hover,.aad-home-hero .aad-home-product:focus-visible{
+  border-color:var(--accent);background:rgba(138,180,255,.07);text-decoration:none;
+}
+@media (min-width:901px) and (max-width:1399px){
+  .aad-home-hero{margin-right:clamp(0px,calc(240px - (100vw - 1080px)/2),240px);}
+}
+@media (max-width:560px){
+  .aad-home-hero .aad-home-products{grid-template-columns:1fr;}
+  .aad-home-hero .aad-home-intro{padding-top:26px;}
+  .aad-home-hero .aad-home-diagram{margin-top:26px;}
+}
+
   </style>
 </head>
 
@@ -1165,68 +1216,71 @@ header h2{
 </div>
 <header>
 
-  <!-- BRAND -->
-  <div style="margin-bottom:18px;">
-    <h1>AAD Systems™</h1>
-
-    <h2>
-      Executable type theory, deterministic compilers, and formal computational systems
-      for verification, infrastructure, finance, and mathematical research.
-    </h2>
-  </div>
-
-  <!-- HERO -->
-  <div class="hero">
-
-  <h1>
-  <span style="
-    background: linear-gradient(180deg, #ffffff, #bcdcff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  ">
-    Executable Semantic Systems
-  </span>
-  <br>
-  <span class="hero-secondary" style="
-  color:var(--accent2);
-  text-shadow: 0 0 10px rgba(176,255,207,0.25);
-  animation: heroFade 1s ease forwards, glowPulse 3.2s ease-in-out infinite;
-  animation-delay: 0.2s, 1.2s;
-  ">
-    Deterministic Compilers · Invariant Engines
-  </span>
-</h1>
-
-    <p class="hero-sub" style="
-  opacity:0;
-  transform: translateY(10px);
-  animation: heroFade 1s ease forwards;
-  animation-delay: 0.35s;
-">
-      AAD Systems develops deterministic compilers, executable semantic systems, and verification engines grounded in logic, type theory, runtime semantics, and invariant principles.
-    </p>
-
-    <div class="hero-actions" style="
-  opacity:0;
-  transform: translateY(10px);
-  animation: heroFade 1s ease forwards;
-  animation-delay: 0.5s;
-">
-      <a href="#systems" class="btn-primary">View Systems</a>
-      <a href="#research-program" class="btn-secondary">Explore Research</a>
+  <!-- BRAND / EXECUTABLE MATHEMATICS HERO -->
+  <div class="aad-home-hero">
+    <div class="aad-home-brand">
+      <span class="aad-home-brand-name">AAD Systems™</span>
+      <nav class="aad-home-nav" aria-label="Homepage shortcuts">
+        <a href="#research-program">Research</a>
+        <a href="#systems">Systems</a>
+        <a href="mailto:adrian@aadsystems.com">Contact</a>
+      </nav>
     </div>
+    <div class="aad-home-intro">
+      <p class="aad-home-kicker">The Mathematical Foundations of Computation</p>
+      <h1>Making Mathematics Executable.</h1>
+      <p class="aad-home-subtitle">Preserving meaning from mathematical theory to operational systems.</p>
+      <p class="aad-home-description">AAD Systems develops original mathematical theories, deterministic compilers and invariant-driven software for science, finance and critical infrastructure.</p>
 
-    <p style="
-  margin-top:24px;
-  max-width:680px;
-  color:var(--accent2);
-  font-size:1.02rem;
-  font-weight:500;
-">
-  Original research translated directly into executable systems, compilers, and verification infrastructure.
-</p>
+      <svg class="aad-home-diagram" viewBox="0 0 736 238" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="aad-home-diagram-title aad-home-diagram-desc">
+        <title id="aad-home-diagram-title">Theory to semantics to execution</title>
+        <desc id="aad-home-diagram-desc">Three connected stages with semantic invariant preservation spanning the pipeline.</desc>
+        <g fill="#161f36" stroke="#456078" stroke-width="2">
+          <rect x="8" y="12" width="214" height="144" rx="14"/>
+          <rect x="261" y="12" width="214" height="144" rx="14"/>
+          <rect x="514" y="12" width="214" height="144" rx="14"/>
+        </g>
+        <g fill="#b0ffcf" font-size="44" font-weight="550" text-anchor="middle">
+          <text x="115" y="72">Σ</text>
+          <text x="368" y="72">Φ</text>
+          <text x="621" y="72">λ</text>
+        </g>
+        <g fill="#e0eaff" font-size="24" font-weight="500" text-anchor="middle">
+          <text x="115" y="123">Theory</text>
+          <text x="368" y="123">Semantics</text>
+          <text x="621" y="123">Execution</text>
+        </g>
+        <g fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M228 84 H254 M245 76 L254 84 L245 92"/>
+          <path d="M481 84 H507 M498 76 L507 84 L498 92"/>
+        </g>
+        <path d="M115 172 V197 H621 V172" fill="none" stroke="#b0ffcf" stroke-width="2"/>
+        <text x="368" y="232" fill="#b0ffcf" font-size="23" text-anchor="middle">Semantic invariant preservation</text>
+      </svg>
 
-</div>
+      <div class="aad-home-actions">
+        <a href="#systems" class="aad-home-primary">Explore Systems</a>
+        <a href="#research-program">View Research</a>
+      </div>
+    </div>
+    <section class="aad-home-commercial" aria-label="Commercial applications">
+      <h2 class="aad-home-kicker">Commercial Applications</h2>
+      <div class="aad-home-products">
+        <a class="aad-home-product" href="https://aegon-core.onrender.com/" target="_blank" rel="noopener">
+          <strong>AEGON Core</strong><span>Infrastructure</span>
+        </a>
+        <a class="aad-home-product" href="https://aegon-pricing.onrender.com/" target="_blank" rel="noopener">
+          <strong>AEGON Pricing</strong><span>Financial markets</span>
+        </a>
+        <a class="aad-home-product" href="https://aegon-real-estate.onrender.com/" target="_blank" rel="noopener">
+          <strong>AEGON Real Estate</strong><span>Institutional transactions</span>
+        </a>
+        <a class="aad-home-product" href="https://aegon-financial-engineering.onrender.com/" target="_blank" rel="noopener">
+          <strong>AEGON Financial Engineering</strong><span>Mathematical compilation</span>
+        </a>
+      </div>
+    </section>
+  </div>
 <!-- END HERO -->
 
 
