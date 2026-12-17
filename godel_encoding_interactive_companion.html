@@ -55,7 +55,7 @@ footer{max-width:1180px;margin:auto;padding:0 24px 50px;color:var(--muted)}
 <header>
   <div class="eyebrow">Interactive learning companion</div>
   <h1>Executable Gödel Encodings</h1>
-  <p class="lede">A structural guide to the paper <em>Executable Gödel Encodings: A Verified Runtime for Logical Syntax</em>. This version is designed to help you learn the architecture of the mathematics: what each construction does, what depends on what, and why the runtime interpretation emerges.</p>
+  <p class="lede">A structural guide to the paper <em>Executable Gödel Encodings: A Verified Runtime for Logical Syntax</em>. This companion summarizes the paper's definitions, mathematical results and illustrative examples.</p>
 </header>
 
 <nav><div class="inner" id="tabs">
@@ -101,7 +101,7 @@ footer{max-width:1180px;margin:auto;padding:0 24px 50px;color:var(--muted)}
       <div class="step"><strong>Substitution.</strong> Define structural transformations recursively on syntax.</div>
       <div class="step"><strong>Arithmetic simulation.</strong> Perform the same transformation at the code level by decode → transform → re-encode.</div>
       <div class="step"><strong>Diagonalization.</strong> Use encoded substitution to construct self-reference.</div>
-      <div class="step"><strong>Runtime interpretation.</strong> Reinterpret the machinery as a verified execution layer for rule engines, DSLs, and compilers.</div>
+      <div class="step"><strong>Runtime interpretation.</strong> Study the correctness of the operations defined in the paper.</div>
     </div>
   </div>
 </div>
@@ -272,18 +272,18 @@ footer{max-width:1180px;margin:auto;padding:0 24px 50px;color:var(--muted)}
  </div>
  <div class="card">
    <div class="kicker">Why this is more than Gödel numbering</div><h2>Representation becomes infrastructure</h2>
-   <p>The paper's software interpretation is that the encoding is a runtime layer connecting symbolic rules to verified executable transformations.</p>
+   <p>The paper establishes correspondence between specified operations on encoded objects and the associated structural operations.</p>
  </div>
  <div class="card full">
    <div class="kicker">A question for further study</div><h2>What is the invariant being preserved?</h2>
-   <p>At each layer, the same syntactic meaning is represented differently: first as a tree, then as a number, then as a transformed number, and finally again as syntax. The correctness theorems certify that the numerical computation agrees with the intended structural computation. That viewpoint is a useful doorway into the later idea of semantic invariance.</p>
+   <p>At each layer, the same syntactic meaning is represented differently: first as a tree, then as a number, then as a transformed number, and finally again as syntax. The correctness theorems certify that the numerical computation agrees with the intended structural computation. The statement concerns the specified syntactic operations and their correctness conditions.</p>
  </div>
 </div>
 </section>
 </main>
 
 <footer>
-  Built as a private study companion from the March 2026 paper. It intentionally emphasizes conceptual dependencies rather than reproducing the paper page by page.
+  Study companion to the March 2026 paper, presenting selected definitions and mathematical results.
 </footer>
 
 <script>
