@@ -1145,6 +1145,31 @@ header h2{
 }
 
   </style>
+  <!-- AEGON industry reference use cases -->
+  <style>
+    .aegon-use-case{position:relative;z-index:1;margin:16px 0 12px;padding:14px 0 4px;border-top:1px solid rgba(176,255,207,.22)}
+    .aegon-use-case .case-year{display:block;color:var(--faint);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+    .aegon-use-case .case-headline{display:block;color:var(--text);font-size:1rem;font-weight:650;line-height:1.35;margin-bottom:6px}
+    .aegon-use-case .case-incident{display:block;color:var(--muted);font-size:.86rem;line-height:1.45;margin-bottom:8px}
+    .aegon-use-case .case-link{background:none;border:0;padding:3px 0;color:var(--accent2);font:inherit;font-size:.88rem;font-weight:650;text-align:left;cursor:pointer}
+    .aegon-use-case .case-link:hover{text-decoration:underline}
+    .aegon-case-dialog{box-sizing:border-box;width:calc(100% - 32px);max-width:640px;max-height:calc(100% - 32px);overflow:auto;margin:auto;padding:clamp(18px,4vw,28px);background:#101d28;color:var(--text);border:1px solid #719b8e;border-radius:12px;box-shadow:0 0 40px rgba(176,255,207,.15)}
+    .aegon-case-dialog::backdrop{background:rgba(5,10,25,.85);backdrop-filter:blur(6px)}
+    .aegon-case-dialog .case-kicker{color:var(--accent2);font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;margin:0 0 8px}
+    .aegon-case-dialog h2{font-size:1.45rem;line-height:1.3;margin:0 0 8px}
+    .aegon-case-dialog h3{font-size:.98rem;margin:18px 0 6px;color:var(--text)}
+    .aegon-case-dialog p{font-size:.94rem;line-height:1.55;color:var(--muted);margin:0 0 12px}
+    .aegon-case-dialog .case-impact{padding:14px 0;margin:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .aegon-case-dialog .case-metric{display:block;color:var(--accent2);font-size:clamp(1.5rem,5vw,2rem);font-weight:700;line-height:1.2;margin-bottom:5px}
+    .aegon-case-dialog .case-impact p:last-child{margin-bottom:0}
+    .aegon-case-dialog ul{margin:0 0 16px;padding-left:20px;font-size:.87rem;overflow-wrap:anywhere}
+    .aegon-case-dialog .case-limit{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+    .aegon-case-dialog .case-actions{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+    .aegon-case-dialog .case-actions a{color:var(--accent2);font-weight:650}
+    .aegon-case-dialog .case-actions form{margin:0}
+    .aegon-case-dialog .case-close{font:inherit;padding:8px 14px;border:1px solid #719b8e;border-radius:6px;background:none;color:var(--text);cursor:pointer}
+    .aegon-use-case button:focus-visible,.aegon-case-dialog button:focus-visible,.aegon-case-dialog a:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+  </style>
 </head>
 
 
@@ -2426,6 +2451,13 @@ Read Paper →
     Infrastructure correctness engine
   </div>
 
+  <div class="aegon-use-case">
+    <span class="case-year">2024 · Industry reference</span>
+    <strong class="case-headline">When Infrastructure Failure Cascades</strong>
+    <span class="case-incident">The CrowdStrike outage and its impact on Delta Air Lines.</span>
+    <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-core" aria-label="Explore use case: AEGON Core, 2024" onclick="document.getElementById('aegon-case-core').showModal()">Explore Use Case →</button>
+  </div>
+
   <div class="links" style="margin-top:10px;">
     <a href="https://aegon-core.onrender.com/" target="_blank">Application</a>
     <a href="https://aadsystems.com/papers/The_AEGON_Core_Algebra.pdf" data-paper-title="The AEGON Core Algebra: A Finite Algebra of Failure Classes" data-paper-group="Applications" data-paper-tags="Compilers|Algebra" data-paper-meta="Infrastructure · algebra" target="_blank">Paper</a>
@@ -2492,6 +2524,13 @@ Read Paper →
   Explore Deterministic Arbitrage Construction →
 </button>
 
+  <div class="aegon-use-case">
+    <span class="case-year">2020 · Industry reference</span>
+    <strong class="case-headline">When Financial Pricing Relationships Break Down</strong>
+    <span class="case-incident">The March 2020 global dollar funding crisis.</span>
+    <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-pricing" aria-label="Explore use case: AEGON Pricing, 2020" onclick="document.getElementById('aegon-case-pricing').showModal()">Explore Use Case →</button>
+  </div>
+
   <div class="links" style="margin-top:10px;">
 <a href="https://aegon-pricing.onrender.com/" target="_blank">Application</a>
 <a href="https://aegon-pricing.onrender.com/static/documentation.html" target="_blank">Documentation</a>
@@ -2530,6 +2569,13 @@ Read Paper →
     Public research preprint · December 6, 2026 · 25 pages · Hosted workspace · Licensed evaluation by inquiry
   </p>
 
+  <div class="aegon-use-case">
+    <span class="case-year">2024 · Industry reference</span>
+    <strong class="case-headline">When Real Estate Capital Structures Fail</strong>
+    <span class="case-incident">The liquidation of the mortgage on 1740 Broadway, Manhattan.</span>
+    <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-real-estate" aria-label="Explore use case: AEGON Real Estate, 2024" onclick="document.getElementById('aegon-case-real-estate').showModal()">Explore Use Case →</button>
+  </div>
+
   <div class="links" style="margin-top:10px;">
     <a href="https://aegon-real-estate.onrender.com/">Application</a>
     <a href="https://aegon-real-estate.onrender.com/pricing.html">Licensing &amp; Pricing</a>
@@ -2563,6 +2609,13 @@ Read Paper →
   <p>Designed to complement existing institutional systems or serve as a foundational quantitative research environment.</p>
   <a href="https://aegon-financial-engineering.onrender.com/demo.html" style="display:block;box-sizing:border-box;margin:18px 0 6px;padding:12px 14px;border:2px solid #b0ffcf;border-radius:8px;background:#b0ffcf;color:#10252b;font-weight:700;text-align:center;text-decoration:none;">Launch Free Demo Workspace</a>
   <p style="color:var(--muted);font-size:.85rem;text-align:center;margin:6px 0 16px;">No registration or license key required.</p>
+  <div class="aegon-use-case">
+    <span class="case-year">2021 · Industry reference</span>
+    <strong class="case-headline">When Hedging and Collateral Structures Fail</strong>
+    <span class="case-incident">The collapse of Archegos and Credit Suisse’s resulting losses.</span>
+    <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-financial-engineering" aria-label="Explore use case: AEGON Financial Engineering, 2021" onclick="document.getElementById('aegon-case-financial-engineering').showModal()">Explore Use Case →</button>
+  </div>
+
   <div class="links" style="margin-top:10px;">
     <a href="https://aegon-financial-engineering.onrender.com/">Application</a>
     <a href="https://aegon-financial-engineering.onrender.com/pricing.html">Licensing &amp; Pricing</a>
@@ -4127,6 +4180,97 @@ function closeArbModal(){
   <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
     <a href="https://aegon-pricing.onrender.com/" target="_blank" rel="noopener">Open AEGON Pricing →</a>
     <button type="button" onclick="closeArbModal()" style="font:inherit;padding:8px 14px;border:1px solid #719b8e;border-radius:6px;background:none;color:var(--text);cursor:pointer;">Close</button>
+  </div>
+</dialog>
+
+<!-- AEGON INDUSTRY REFERENCE USE CASE DIALOGS -->
+<dialog id="aegon-case-core" class="aegon-case-dialog" aria-labelledby="aegon-case-core-title">
+  <p class="case-kicker">AEGON Core · 2024 · Industry reference</p>
+  <h2 id="aegon-case-core-title">When Infrastructure Failure Cascades</h2>
+  <p>In July 2024, a CrowdStrike configuration update caused widespread Windows system failures and disrupted airline operations.</p>
+  <div class="case-impact">
+    <strong class="case-metric">$380 million</strong>
+    <p><strong>Estimated direct revenue impact at Delta Air Lines</strong></p>
+    <p>Delta reported approximately 7,000 cancelled flights over five days and about $170 million in additional operating expenses. Fuel expense was about $50 million lower than it otherwise would have been.</p>
+  </div>
+  <h3>Where AEGON Core adds value</h3>
+  <p>AEGON Core can classify supplied infrastructure conditions into failure classes, including cascading failures and recovery-related conditions. This supports structured diagnosis and prioritization of investigation.</p>
+  <h3>Documented sources</h3>
+  <ul>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/27904/000002790425000004/dal-20241231.htm" target="_blank" rel="noopener">Delta Air Lines — 2024 Form 10-K ↗</a></li>
+    <li><a href="https://www.crowdstrike.com/content/dam/crowdstrike/www/en-us/wp/2024/08/Executive-Summary_Root-Cause-Analysis_Channel-File-291.pdf" target="_blank" rel="noopener">CrowdStrike — root cause analysis ↗</a></li>
+  </ul>
+  <p class="case-limit">This is a historical industry reference, not a customer result. AEGON Core has not been tested on Delta’s incident telemetry or demonstrated prevention of this outage.</p>
+  <div class="case-actions">
+    <a href="https://aegon-core.onrender.com/" target="_blank" rel="noopener">Open AEGON Core →</a>
+    <form method="dialog"><button type="submit" class="case-close" autofocus>Close</button></form>
+  </div>
+</dialog>
+
+<dialog id="aegon-case-pricing" class="aegon-case-dialog" aria-labelledby="aegon-case-pricing-title">
+  <p class="case-kicker">AEGON Pricing · 2020 · Industry reference</p>
+  <h2 id="aegon-case-pricing-title">When Financial Pricing Relationships Break Down</h2>
+  <p>In March 2020, demand for US dollars drove sharp dislocations in the EUR/USD FX swap market.</p>
+  <div class="case-impact">
+    <strong class="case-metric">644 basis points</strong>
+    <p><strong>Peak overnight EUR/USD FX swap funding basis on March 17, 2020</strong></p>
+    <p>The ECB allocated $112 billion in US dollar liquidity across two operations on March 18. This was liquidity support, not a loss or an arbitrage profit.</p>
+  </div>
+  <h3>Where AEGON Pricing adds value</h3>
+  <p>AEGON Pricing provides a mathematical framework for identifying discrepancies in specified pricing relationships and assessing whether a constructed trade is admissible under declared assumptions. Funding, transaction costs and execution constraints matter when assessing realizability.</p>
+  <h3>Documented sources</h3>
+  <ul>
+    <li><a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2020/html/ecb.ebbox202005_01~4a2c044d31.en.html" target="_blank" rel="noopener">European Central Bank — Economic Bulletin, 2020 ↗</a></li>
+  </ul>
+  <p class="case-limit">This is a historical industry reference, not a customer result or a claim that the funding basis was a risk-free realizable profit. AEGON Pricing has not been validated on this historical episode.</p>
+  <div class="case-actions">
+    <a href="https://aegon-pricing.onrender.com/" target="_blank" rel="noopener">Open AEGON Pricing →</a>
+    <form method="dialog"><button type="submit" class="case-close" autofocus>Close</button></form>
+  </div>
+</dialog>
+
+<dialog id="aegon-case-real-estate" class="aegon-case-dialog" aria-labelledby="aegon-case-real-estate-title">
+  <p class="case-kicker">AEGON Real Estate · 2024 · Industry reference</p>
+  <h2 id="aegon-case-real-estate-title">When Real Estate Capital Structures Fail</h2>
+  <p>The mortgage backing the BWAY 2015-1740 Mortgage Trust was liquidated in 2024, following substantial tenant departures and deterioration in the property's financial position.</p>
+  <div class="case-impact">
+    <strong class="case-metric">$190.8 million</strong>
+    <p><strong>Realized loss to the mortgage trust</strong></p>
+    <p>Morningstar DBRS reported that only $117.2 million in net proceeds remained for the trust after servicing-related deductions, against an original transaction balance of $308 million.</p>
+  </div>
+  <h3>Where AEGON Real Estate adds value</h3>
+  <p>AEGON Real Estate enables comparison of modeled financing structures, refinancing alternatives, occupancy assumptions and liquidity constraints. The value is earlier mathematical examination of capital structure vulnerabilities under alternative scenarios.</p>
+  <h3>Documented sources</h3>
+  <ul>
+    <li><a href="https://dbrs.morningstar.com/research/434475/morningstar-dbrs-downgrades-and-discontinues-credit-rating-on-bway-2015-1740-mortgage-trust" target="_blank" rel="noopener">Morningstar DBRS — June 2024 rating action ↗</a></li>
+  </ul>
+  <p class="case-limit">This is a historical industry reference, not a customer result. No analysis of the actual transaction with AEGON Real Estate has been established, and loss avoidance is not claimed.</p>
+  <div class="case-actions">
+    <a href="https://aegon-real-estate.onrender.com/" target="_blank" rel="noopener">Open AEGON Real Estate →</a>
+    <form method="dialog"><button type="submit" class="case-close" autofocus>Close</button></form>
+  </div>
+</dialog>
+
+<dialog id="aegon-case-financial-engineering" class="aegon-case-dialog" aria-labelledby="aegon-case-financial-engineering-title">
+  <p class="case-kicker">AEGON Financial Engineering · 2021 · Industry reference</p>
+  <h2 id="aegon-case-financial-engineering-title">When Hedging and Collateral Structures Fail</h2>
+  <p>The 2021 Archegos default exposed major weaknesses in counterparty risk management. Regulators subsequently identified concentrated exposures, inadequate collateral and failures to respond to breached risk limits.</p>
+  <div class="case-impact">
+    <strong class="case-metric">$5.5 billion</strong>
+    <p><strong>Approximate losses incurred by Credit Suisse following the default</strong></p>
+    <p>In 2023, the Federal Reserve and FINMA published enforcement findings documenting risk management deficiencies associated with the 2021 failure.</p>
+  </div>
+  <h3>Where AEGON Financial Engineering adds value</h3>
+  <p>AEGON Financial Engineering supports the construction and verification of modeled portfolios, hedges and financial constraints. It provides a mathematical environment for examining concentration, collateral assumptions and stress scenarios before institutional decisions.</p>
+  <h3>Documented sources</h3>
+  <ul>
+    <li><a href="https://www.federalreserve.gov/newsevents/pressreleases/enforcement20230724a.htm" target="_blank" rel="noopener">Federal Reserve — 2023 enforcement findings ↗</a></li>
+    <li><a href="https://www.finma.ch/en/news/2023/07/20230724-mm-archegos/" target="_blank" rel="noopener">FINMA — Archegos investigation findings ↗</a></li>
+  </ul>
+  <p class="case-limit">This is a historical industry reference, not a customer result. AEGON Financial Engineering is not represented as a production counterparty risk-monitoring system, and prevention of these losses has not been demonstrated.</p>
+  <div class="case-actions">
+    <a href="https://aegon-financial-engineering.onrender.com/" target="_blank" rel="noopener">Open AEGON Financial Engineering →</a>
+    <form method="dialog"><button type="submit" class="case-close" autofocus>Close</button></form>
   </div>
 </dialog>
 
