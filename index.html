@@ -1126,15 +1126,23 @@ header h2{
 }
 .aad-home-hero .aad-home-commercial{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);}
 .aad-home-hero .aad-home-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
-.aad-home-hero .aad-home-product{
-  display:flex;flex-direction:column;gap:3px;padding:13px 15px;color:var(--text);
+.aad-home-hero .aad-home-product-tile{
+  display:flex;flex-direction:column;min-width:0;padding:13px 15px;
   border:1px solid var(--line);border-radius:9px;transition:border-color .2s ease,background .2s ease;
+}
+.aad-home-hero .aad-home-product-tile:hover,.aad-home-hero .aad-home-product-tile:focus-within{
+  border-color:var(--accent);background:rgba(138,180,255,.04);
+}
+.aad-home-hero .aad-home-product{
+  display:flex;flex-direction:column;gap:3px;color:var(--text);text-decoration:none;
 }
 .aad-home-hero .aad-home-product strong{font-size:1rem;font-weight:550;}
 .aad-home-hero .aad-home-product span{font-size:.88rem;color:#b8c9e4;}
-.aad-home-hero .aad-home-product:hover,.aad-home-hero .aad-home-product:focus-visible{
-  border-color:var(--accent);background:rgba(138,180,255,.07);text-decoration:none;
-}
+.aad-home-hero .aad-home-product:hover strong{text-decoration:underline;}
+.aad-home-hero .aad-home-product:focus-visible{outline:2px solid var(--accent2);outline-offset:4px;border-radius:3px;}
+.aad-home-hero .aad-home-case{display:flex;flex:1;flex-direction:column;align-items:flex-start;margin-top:12px;padding-top:11px;border-top:1px solid rgba(176,255,207,.22);}
+.aad-home-hero .aad-home-case .case-link{margin-top:auto;}
+.aad-home-hero .aad-home-case .case-headline{font-size:.94rem;margin-bottom:12px;}
 @media (min-width:901px) and (max-width:1399px){
   .aad-home-hero{margin-right:clamp(0px,calc(240px - (100vw - 1080px)/2),240px);}
 }
@@ -1148,11 +1156,11 @@ header h2{
   <!-- AEGON industry reference use cases -->
   <style>
     .aegon-use-case{position:relative;z-index:1;margin:16px 0 12px;padding:14px 0 4px;border-top:1px solid rgba(176,255,207,.22)}
-    .aegon-use-case .case-year{display:block;color:var(--faint);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
-    .aegon-use-case .case-headline{display:block;color:var(--text);font-size:1rem;font-weight:650;line-height:1.35;margin-bottom:6px}
-    .aegon-use-case .case-incident{display:block;color:var(--muted);font-size:.86rem;line-height:1.45;margin-bottom:8px}
-    .aegon-use-case .case-link{background:none;border:0;padding:3px 0;color:var(--accent2);font:inherit;font-size:.88rem;font-weight:650;text-align:left;cursor:pointer}
-    .aegon-use-case .case-link:hover{text-decoration:underline}
+    .aegon-use-case .case-year,.aad-home-case .case-year{display:block;color:var(--faint);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+    .aegon-use-case .case-headline,.aad-home-case .case-headline{display:block;color:var(--accent2);font-size:1rem;font-weight:700;line-height:1.35;margin-bottom:6px}
+    .aegon-use-case .case-incident{display:block;color:var(--muted);font-size:.86rem;line-height:1.45;margin-bottom:10px}
+    .aegon-use-case .case-link,.aad-home-case .case-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;background:rgba(176,255,207,.07);border:1px solid rgba(176,255,207,.65);border-radius:7px;padding:8px 12px;color:var(--accent2);font:inherit;font-size:.88rem;font-weight:700;text-align:center;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+    .aegon-use-case .case-link:hover,.aad-home-case .case-link:hover{background:rgba(176,255,207,.16);border-color:var(--accent2);text-decoration:none}
     .aegon-case-dialog{box-sizing:border-box;width:calc(100% - 32px);max-width:640px;max-height:calc(100% - 32px);overflow:auto;margin:auto;padding:clamp(18px,4vw,28px);background:#101d28;color:var(--text);border:1px solid #719b8e;border-radius:12px;box-shadow:0 0 40px rgba(176,255,207,.15)}
     .aegon-case-dialog::backdrop{background:rgba(5,10,25,.85);backdrop-filter:blur(6px)}
     .aegon-case-dialog .case-kicker{color:var(--accent2);font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;margin:0 0 8px}
@@ -1168,7 +1176,7 @@ header h2{
     .aegon-case-dialog .case-actions a{color:var(--accent2);font-weight:650}
     .aegon-case-dialog .case-actions form{margin:0}
     .aegon-case-dialog .case-close{font:inherit;padding:8px 14px;border:1px solid #719b8e;border-radius:6px;background:none;color:var(--text);cursor:pointer}
-    .aegon-use-case button:focus-visible,.aegon-case-dialog button:focus-visible,.aegon-case-dialog a:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+    .aegon-use-case button:focus-visible,.aad-home-case button:focus-visible,.aegon-case-dialog button:focus-visible,.aegon-case-dialog a:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
   </style>
 </head>
 
@@ -1289,18 +1297,46 @@ header h2{
     <section class="aad-home-commercial" aria-label="Commercial applications">
       <h2 class="aad-home-kicker">Commercial Applications</h2>
       <div class="aad-home-products">
-        <a class="aad-home-product" href="https://aegon-core.onrender.com/" target="_blank" rel="noopener">
-          <strong>AEGON Core</strong><span>Infrastructure</span>
-        </a>
-        <a class="aad-home-product" href="https://aegon-pricing.onrender.com/" target="_blank" rel="noopener">
-          <strong>AEGON Pricing</strong><span>Financial markets</span>
-        </a>
-        <a class="aad-home-product" href="https://aegon-real-estate.onrender.com/" target="_blank" rel="noopener">
-          <strong>AEGON Real Estate</strong><span>Institutional transactions</span>
-        </a>
-        <a class="aad-home-product" href="https://aegon-financial-engineering.onrender.com/" target="_blank" rel="noopener">
-          <strong>AEGON Financial Engineering</strong><span>Mathematical compilation</span>
-        </a>
+        <div class="aad-home-product-tile">
+          <a class="aad-home-product" href="https://aegon-core.onrender.com/" target="_blank" rel="noopener">
+            <strong>AEGON Core</strong><span>Infrastructure</span>
+          </a>
+          <div class="aad-home-case">
+            <span class="case-year">2024 · Industry reference</span>
+            <strong class="case-headline">When Infrastructure Failure Cascades</strong>
+            <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-core" aria-label="Explore use case: AEGON Core, 2024 (commercial applications)" onclick="document.getElementById('aegon-case-core').showModal()">Explore Use Case →</button>
+          </div>
+        </div>
+        <div class="aad-home-product-tile">
+          <a class="aad-home-product" href="https://aegon-pricing.onrender.com/" target="_blank" rel="noopener">
+            <strong>AEGON Pricing</strong><span>Financial markets</span>
+          </a>
+          <div class="aad-home-case">
+            <span class="case-year">2020 · Industry reference</span>
+            <strong class="case-headline">When Financial Pricing Relationships Break Down</strong>
+            <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-pricing" aria-label="Explore use case: AEGON Pricing, 2020 (commercial applications)" onclick="document.getElementById('aegon-case-pricing').showModal()">Explore Use Case →</button>
+          </div>
+        </div>
+        <div class="aad-home-product-tile">
+          <a class="aad-home-product" href="https://aegon-real-estate.onrender.com/" target="_blank" rel="noopener">
+            <strong>AEGON Real Estate</strong><span>Institutional transactions</span>
+          </a>
+          <div class="aad-home-case">
+            <span class="case-year">2024 · Industry reference</span>
+            <strong class="case-headline">When Real Estate Capital Structures Fail</strong>
+            <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-real-estate" aria-label="Explore use case: AEGON Real Estate, 2024 (commercial applications)" onclick="document.getElementById('aegon-case-real-estate').showModal()">Explore Use Case →</button>
+          </div>
+        </div>
+        <div class="aad-home-product-tile">
+          <a class="aad-home-product" href="https://aegon-financial-engineering.onrender.com/" target="_blank" rel="noopener">
+            <strong>AEGON Financial Engineering</strong><span>Mathematical compilation</span>
+          </a>
+          <div class="aad-home-case">
+            <span class="case-year">2022 · Industry reference</span>
+            <strong class="case-headline">When Hedging and Collateral Structures Fail</strong>
+            <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-financial-engineering" aria-label="Explore use case: AEGON Financial Engineering, 2022 (commercial applications)" onclick="document.getElementById('aegon-case-financial-engineering').showModal()">Explore Use Case →</button>
+          </div>
+        </div>
       </div>
     </section>
   </div>
