@@ -4290,6 +4290,10 @@ function closeArbModal(){
 <dialog id="aegon-case-financial-engineering" class="aegon-case-dialog" aria-labelledby="aegon-case-financial-engineering-title">
   <p class="case-kicker">AEGON Financial Engineering · 2022 · Industry reference</p>
   <h2 id="aegon-case-financial-engineering-title">When Hedging and Collateral Structures Fail</h2>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;">
+    <button type="button" aria-controls="aegon-ltcm-reference" onclick="document.getElementById('aegon-ltcm-heading').focus();document.getElementById('aegon-ltcm-heading').scrollIntoView({block:'start',behavior:'instant'})" style="display:block;background:none;border:0;padding:0;margin:0;color:var(--accent2);font:inherit;font-size:.85rem;font-weight:650;text-align:left;cursor:pointer;">Also explore: Long-Term Capital Management (1998) ↓</button>
+    <form method="dialog" style="margin:0"><button type="submit" class="case-close" autofocus>Close</button></form>
+  </div>
   <p>In autumn 2022, a sharp increase in UK government bond yields put leveraged liability-driven investment (LDI) strategies used by defined-benefit pension schemes under severe pressure. Falling bond prices triggered collateral and margin calls, forcing asset sales that intensified market strains.</p>
   <div class="case-impact">
     <strong class="case-metric">Over £70 billion</strong>
@@ -4304,9 +4308,27 @@ function closeArbModal(){
     <li><a href="https://www.bankofengland.co.uk/news/2022/november/boe-demand-led-approach-to-unwind-recent-financial-stability-gilt-purchases" target="_blank" rel="noopener">Bank of England — November 2022 gilt purchase update ↗</a></li>
   </ul>
   <p class="case-limit">This is a historical industry reference, not a customer result. AEGON Financial Engineering has not been validated against the actual 2022 LDI portfolios, and prevention of the crisis has not been demonstrated.</p>
+  <section id="aegon-ltcm-reference" aria-labelledby="aegon-ltcm-heading" style="border-top:1px solid rgba(176,255,207,.45);padding-top:18px;margin:22px 0 18px;">
+    <p class="case-kicker">AEGON Financial Engineering · 1998 · Industry reference</p>
+    <h2 id="aegon-ltcm-heading" tabindex="-1">When Mathematical Risk Models Fail</h2>
+    <p><strong>Long-Term Capital Management (LTCM).</strong> In 1998, simultaneous market shocks exposed the vulnerability of a highly leveraged hedge fund. Widening credit spreads, unexpected correlations and deteriorating market liquidity undermined its portfolio and risk-model assumptions.</p>
+    <div class="case-impact">
+      <strong class="case-metric">Nearly 90%</strong>
+      <p><strong>Capital lost between January and September 1998</strong></p>
+      <p>The U.S. Government Accountability Office documented LTCM's near-collapse. A private consortium subsequently provided approximately $3.6 billion in new capital. The recapitalization amount was not a separate trading loss.</p>
+    </div>
+    <h3>Where AEGON Financial Engineering adds value</h3>
+    <p>AEGON Financial Engineering provides a framework for examining modeled leverage limits, portfolio exposures, hedge relationships and liquidity constraints under declared stress scenarios. A historically grounded reconstruction could test whether these mathematical constraints would have revealed vulnerabilities before the crisis.</p>
+    <h3>Documented sources</h3>
+    <ul>
+      <li><a href="https://www.gao.gov/assets/ggd-00-3.pdf" target="_blank" rel="noopener">U.S. GAO — Long-Term Capital Management investigation, October 1999 (PDF) ↗</a></li>
+      <li><a href="https://www.cftc.gov/sites/default/files/tm/tmhedgefundreport.htm" target="_blank" rel="noopener">President's Working Group — Hedge Funds, Leverage and the Lessons of LTCM, April 1999 ↗</a></li>
+    </ul>
+    <p class="case-limit">This is a historical industry reference, not a customer result. AEGON Financial Engineering has not been validated against LTCM's actual portfolio, and prevention of its collapse has not been demonstrated.</p>
+  </section>
   <div class="case-actions">
     <a href="https://aegon-financial-engineering.onrender.com/" target="_blank" rel="noopener">Open AEGON Financial Engineering →</a>
-    <form method="dialog"><button type="submit" class="case-close" autofocus>Close</button></form>
+    <form method="dialog"><button type="submit" class="case-close">Close</button></form>
   </div>
 </dialog>
 
