@@ -1887,6 +1887,7 @@ Launch Interactive Companion →
 
 </div>
 
+<details class="aad-curated-archive" style="margin:24px 0;border:1px solid var(--line);border-radius:12px;padding:16px 20px;"><summary style="cursor:pointer;color:#8ab4ff;font-weight:600;">Additional foundations — executable arithmetization</summary>
 <!-- ====================================================== -->
 <!-- EXECUTABLE ARITHMETIZATION OF SYNTAX                    -->
 <!-- ====================================================== -->
@@ -1911,6 +1912,7 @@ Launch Interactive Companion →
   </div>
 </div>
 
+</details>
 <!-- ====================================================== -->
 <!-- GODELIZING A DEPENDENT TYPE THEORY                      -->
 <!-- ====================================================== -->
@@ -1964,6 +1966,8 @@ Launch Interactive Companion →
   </div>
 </div>
 
+<div class="card" style="margin:18px 0;"><div class="card-title">Complete Research Bibliography</div><p>Explore all research papers by subject, including mathematics, physics and applications.</p><div class="links"><a href="research_bibliography.html">Browse Complete Bibliography →</a></div></div>
+<details class="aad-curated-archive" style="margin:24px 0;border:1px solid var(--line);border-radius:12px;padding:16px 20px;"><summary style="cursor:pointer;color:#8ab4ff;font-weight:600;">Additional mathematical papers and research companions</summary>
 <!-- ====================================================== -->
 <!-- GODELIAN RECURSIVE INCOMPLETENESS                     -->
 <!-- ====================================================== -->
@@ -2202,6 +2206,7 @@ Read Paper →
   </div>
 </div>
 
+</details>
 <!-- CHESS LAB — FEATURED RESEARCH COMPANION -->
 <section id="chess-lab-feature" class="section" style="margin-top:36px;max-width:1020px;scroll-margin-top:90px;">
   <div class="card" style="padding:30px 34px;border:1px solid rgba(176,255,207,0.42);background:linear-gradient(120deg,rgba(138,180,255,0.13),rgba(176,255,207,0.07) 68%,rgba(255,255,255,0.02));box-shadow:0 18px 65px rgba(0,0,0,0.35),0 0 45px rgba(138,180,255,0.08);">
@@ -3414,6 +3419,7 @@ AAD SYSTEMS OPERATIONAL LAYER READY <span class="cursor">_</span>
 <!-- ====================================================== -->
 <!-- PHYSICS — FIRST-CLASS RESEARCH PROGRAM                 -->
 <!-- ====================================================== -->
+<details class="aad-curated-archive" style="margin:24px 0;border:1px solid var(--line);border-radius:12px;padding:16px 20px;"><summary style="cursor:pointer;color:#8ab4ff;font-weight:600;">Mathematical physics, foundational results and executable research — extended research archive</summary>
 <section class="section" id="physics" style="scroll-margin-top:90px;">
   <div class="section-divider"></div>
 
@@ -3913,6 +3919,7 @@ Deterministic verification engine ensuring structural correctness of execution l
 </div>
 
   </section>
+</details>
 
   <!-- RESEARCH BIBLIOGRAPHY -->
   <section class="section" id="research-bibliography" style="max-width:900px; scroll-margin-top:90px;">
@@ -4354,5 +4361,16 @@ function closeArbModal(){
   </div>
 </div>
 
+<script>
+function revealArchive(){
+  let target;
+  try { target=document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+  if(!target || !target.closest('details.aad-curated-archive')) return;
+  for(let p=target.parentElement;p;p=p.parentElement) if(p.matches('details.aad-curated-archive')) p.open=true;
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange',revealArchive);
+window.addEventListener('load',revealArchive);
+</script>
   </body>
 </html>
