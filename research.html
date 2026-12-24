@@ -1,0 +1,4376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAD Systems™ — Mathematical Research & Engineering Applications</title>
+
+  <style>
+    :root{
+      --bg: #0b1020;
+      --panel: rgba(255,255,255,0.06);
+      --text: rgba(255,255,255,0.92);
+      --muted: rgba(255,255,255,0.70);
+      --faint: rgba(255,255,255,0.50);
+      --line: rgba(255,255,255,0.12);
+      --accent: #8ab4ff;
+      --accent2: #b0ffcf;
+      --radius: 16px;
+      --shadow: 0 16px 48px rgba(0,0,0,0.45);
+    }
+
+html {
+  scroll-behavior: smooth;
+}
+
+    html, body { height: 100%; }
+    body{
+  margin:0;
+  margin-top:10px;
+
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+
+  background:
+    radial-gradient(1200px 700px at 20% 10%, rgba(138,180,255,0.20), transparent 60%),
+    radial-gradient(1200px 700px at 80% 20%, rgba(176,255,207,0.10), transparent 60%),
+    var(--bg);
+
+  color: var(--text);
+}
+
+    a{ color: var(--accent); text-decoration: none; }
+    a:hover{ text-decoration: underline; }
+
+    header{
+      max-width: 1080px;
+      margin: 40px auto 0 auto;
+      padding: 0 24px;
+    }
+
+  header h1{
+  margin: 0;
+  font-size: 2.8rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+header h2{
+  margin: 12px 0 0 0;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+    main{
+      max-width: 1080px;
+      margin: 32px auto 80px auto;
+      padding: 0 24px;
+    }
+
+    .section{
+      margin-top: 56px;
+    }
+
+   .section h3{
+  margin:0 0 18px 0;
+  font-size:1.4rem;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:var(--accent2);
+}
+
+    .section p{
+  margin: 0 0 20px 0;
+  color: var(--muted);
+  max-width: 720px;
+  font-size: 1.02rem;
+}
+
+   .grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+@media (max-width: 1200px){
+  .grid{
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px){
+  .grid{
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px){
+  .grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+  .card{
+  max-width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+  padding: 20px;
+  transition:
+  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+  box-shadow 0.35s ease,
+  outline 0.25s ease;
+}
+.product{
+  width: 100%;
+  max-width: 100%;
+  position:relative;
+  padding:20px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.02)
+  );
+
+  border:1px solid rgba(255,255,255,0.08);
+  overflow:hidden;
+}
+.product::before{
+  content:"";
+  position:absolute;
+  inset:0;
+
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255,255,255,0.08) 45%,
+    transparent 90%
+  );
+
+  transform: translateX(-140%);
+  opacity:0;
+
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+.product:hover::before{
+  transform: translateX(140%);
+}
+
+.product:hover::before{
+  opacity:1;
+}
+
+.product:hover{
+  transform: translateY(-10px) scale(1.015);
+
+  box-shadow:
+    0 40px 120px rgba(0,0,0,0.75),
+    0 0 60px rgba(138,180,255,0.18);
+
+  outline: 1px solid rgba(176,255,207,0.35);
+  z-index: 5;
+}
+
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 28px 80px rgba(0,0,0,0.6);
+}
+
+   .card h4{
+  margin: 0 0 6px 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+
+  color: #fff;
+
+  transition:
+  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+  box-shadow 0.35s ease,
+  outline 0.25s ease;
+}
+.card h4{
+  margin: 0 0 6px 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+
+  color: #fff;
+
+  transition:
+  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+  box-shadow 0.35s ease,
+  outline 0.25s ease;
+}
+.card-title {
+  font-size: 1.05rem;          /* smaller = matches top card */
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  margin-bottom: 8px;
+
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card-tags {
+  margin: 0.5rem 0 0.75rem 0;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-right: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  font-size: 0.75rem;
+  color: #c9d1d9;
+}
+
+  .card p{
+  margin: 0 0 12px 0;
+  color: rgba(255,255,255,0.72);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.card-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.card-list li {
+  margin-bottom: 6px;
+}
+
+.highlight {
+  color: var(--accent2);
+  font-weight: 500;
+}
+
+    .links a{
+  display: inline-block;
+  margin-right: 14px;
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+    .badge{
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.05);
+      color: var(--faint);
+      margin-left: 8px;
+    }
+
+    footer{
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--faint);
+      font-size: 0.9rem;
+    }
+    .research-divider{
+  display:flex;
+  gap:12px;
+  margin-top:14px;
+  max-width:420px;
+}
+
+.research-divider .bar{
+  flex:1;
+  height:4px;
+  border-radius:4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  opacity:0.85;
+}
+.status-strip{
+  box-sizing:border-box;
+  width:100%;
+  max-width:700px;
+  margin-top:18px;
+  padding:12px 14px;
+
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing:0.04em;
+      text-shadow:0 0 6px rgba(176,255,207,0.35);
+
+
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.02),
+      rgba(255,255,255,0.02) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+
+  border:1px solid rgba(176,255,207,0.15);
+  border-radius:8px;
+
+  box-shadow:
+    inset 0 0 14px rgba(176,255,207,0.08),
+    0 0 18px rgba(176,255,207,0.05);
+
+  animation: monitorFlicker 9s infinite;
+}
+
+.status-row{
+  display:grid;
+  grid-template-columns:minmax(0, 1.05fr) minmax(0, 1fr);
+  column-gap:20px;
+  align-items:start;
+  padding:8px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.status-row > span{
+  min-width:0;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+
+.status-row > .status{
+  text-align:right;
+}
+
+.status-row:last-child{
+  border-bottom:0;
+}
+
+@media (max-width:540px){
+  .status-row{
+    grid-template-columns:minmax(0, 1fr);
+    row-gap:2px;
+  }
+  .status-row > .status{
+    text-align:left;
+  }
+}
+
+.status{
+  font-weight:600;
+  letter-spacing:0.5px;
+}
+
+.status.active{
+  color:var(--accent2);
+  font-weight:700;
+}
+
+.status.research{
+  color:#8ab4ff;
+}
+
+.status.dev{
+  color:#f5c26b;
+}
+.instrument-bar{
+  position:relative;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:6px 18px;
+  font-size:0.85rem;
+  border-bottom:1px solid var(--line);
+
+  background:rgba(5,10,25,0.9);
+
+  box-shadow:
+    0 0 20px rgba(138,180,255,0.55),
+    0 6px 20px rgba(0,0,0,0.55);
+
+  backdrop-filter: blur(6px);
+}
+
+@keyframes glowPulse{
+  0%   { text-shadow: 0 0 8px rgba(176,255,207,0.2); }
+  50%  { text-shadow: 0 0 18px rgba(176,255,207,0.45); }
+  100% { text-shadow: 0 0 8px rgba(176,255,207,0.2); }
+}
+
+@keyframes scan{
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+@keyframes consoleSweep{
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@keyframes monitorFlicker{
+  0%   { opacity:1; }
+  97%  { opacity:1; }
+  98%  { opacity:0.985; }
+  99%  { opacity:1; }
+  100% { opacity:1; }
+}
+
+
+.instrument-nav a{
+  margin-left:18px;
+  color:var(--muted);
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.instrument-bar:hover .instrument-nav a{
+  text-shadow:0 0 6px rgba(176,255,207,0.45);
+}
+
+.instrument-nav a:hover{
+  color:var(--accent);
+}
+
+.instrument-center{
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--faint);
+}
+
+.indicator{
+  display:inline-block;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  margin-right:8px;
+
+  background: radial-gradient(circle at 30% 30%,
+              #e8fff3,
+              var(--accent2) 40%,
+              #2fbf6f 70%);
+
+  box-shadow:
+    inset 0 -1px 2px rgba(0,0,0,0.4),
+    0 0 10px var(--accent2);
+
+  animation: ledPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes ledPulse{
+  0% { box-shadow:0 0 4px var(--accent2); opacity:0.8; }
+  50% { box-shadow:0 0 12px var(--accent2); opacity:1; }
+  100% { box-shadow:0 0 4px var(--accent2); opacity:0.8; }
+}
+
+.timeline{
+  margin-top:20px;
+  max-width:720px;
+}
+
+.timeline-item{
+  display:flex;
+  gap:18px;
+  padding:10px 0;
+  border-left:2px solid var(--line);
+  padding-left:14px;
+  position:relative;
+}
+
+.timeline-item::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent);
+  position:absolute;
+  left:-5px;
+  top:16px;
+}
+
+.year{
+  min-width:60px;
+  font-weight:600;
+  color:var(--accent2);
+}
+
+.event{
+  color:var(--muted);
+}
+.terminal-panel{
+  background:#050a18;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px;
+  max-width:720px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: inset 0 0 12px rgba(176,255,207,0.08);
+}
+
+.terminal-header{
+  color:var(--accent2);
+  margin-bottom:10px;
+  font-weight:600;
+  letter-spacing:0.08em;
+}
+
+.terminal-table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.terminal-table th{
+  text-align:left;
+  padding:6px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--faint);
+}
+
+.terminal-table td{
+  padding:6px 0;
+}
+
+.status-active{
+  color:var(--accent2);
+}
+
+.status-dev{
+  color:#f5c26b;
+}
+.cursor{
+  animation: blink 1s steps(2,start) infinite;
+}
+
+@keyframes blink{
+  to { visibility: hidden; }
+}
+@keyframes heroFade{
+  to{
+    opacity:1;
+    transform: translateY(0);
+  }
+}
+.arch-strip{
+  margin: 30px auto 10px auto;
+  max-width: 900px;
+  padding: 14px 18px;
+
+  border:1px solid var(--line);
+  border-radius:10px;
+
+  background: rgba(255,255,255,0.03);
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size:0.85rem;
+}
+
+.arch-node{
+  padding:6px 10px;
+  border-radius:6px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--line);
+  white-space:nowrap;
+}
+
+.arch-arrow{
+  opacity:0.6;
+}
+
+.arch-highlight{
+  color:var(--accent2);
+  font-weight:600;
+}
+.stack-nav a:hover{
+  text-shadow: 0 0 8px rgba(176,255,207,0.6);
+}
+.stack-nav a.active{
+  color: var(--accent2);
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(176,255,207,0.8);
+}
+#floating-nav {
+  position: fixed;
+  top: 110px;
+  right: 26px;
+  width: 200px;
+
+  background: rgba(10, 15, 35, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  padding: 14px 14px;
+  font-size: 0.85rem;
+
+  backdrop-filter: blur(6px);
+
+  box-shadow:
+    0 0 20px rgba(138,180,255,0.15),
+    0 8px 28px rgba(0,0,0,0.6);
+
+  z-index: 1000;
+}
+
+#floating-nav h3 {
+  margin: 0 0 10px 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+#floating-nav a {
+  display: block;
+  padding: 5px 0;
+  color: var(--muted);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+#floating-nav a:hover {
+  color: var(--accent);
+  text-shadow: 0 0 6px rgba(138,180,255,0.5);
+}
+
+#floating-nav .divider {
+  margin: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Active highlight */
+#floating-nav a.active {
+  color: var(--accent2);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+
+  #floating-nav {
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    right: 0;
+    left: 0;
+    width: 100%;
+
+    border-radius: 0;
+    padding: 10px;
+
+    display: flex;
+    justify-content: space-around;
+
+    background: rgba(10,15,35,0.95);
+  }
+
+  #floating-nav h3 {
+    display: none;
+  }
+
+  #floating-nav a {
+    font-size: 0.75rem;
+    padding: 6px;
+  }
+}
+.section-divider{
+  height:1px;
+  width:100%;
+  margin:60px 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.08),
+    transparent
+  );
+}
+.fade-in{
+  opacity:0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+}
+
+.fade-in.visible{
+  opacity:1;
+  transform: translateY(0);
+}
+.hero{
+  margin-top:60px;
+  max-width:1050px;
+}
+
+.hero h1{
+  font-size:3.3rem;
+  font-weight:600;
+  line-height:1.08;
+  letter-spacing:-0.03em;
+  margin-bottom:18px;
+
+  opacity:0;
+  transform: translateY(12px);
+  animation: heroFade 1s ease forwards;
+}
+
+.hero-secondary{
+  display:inline-block;
+  font-size:2.55rem;
+  white-space:nowrap;
+  letter-spacing:-0.025em;
+}
+
+@media (max-width:900px){
+  .hero-secondary{
+    font-size:2.25rem;
+    white-space:normal;
+  }
+}
+
+.hero-sub{
+  font-size:1.2rem;
+  color:var(--muted);
+  margin-bottom:32px;
+  max-width:640px;
+}
+
+.hero-actions a{
+  margin-right:14px;
+}
+
+/* STRIPE-STYLE BUTTONS */
+.btn-primary{
+  padding:12px 22px;
+  border-radius:10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color:#000;
+  font-weight:600;
+  letter-spacing:0.02em;
+
+  box-shadow:
+    0 6px 18px rgba(138,180,255,0.35),
+    0 0 20px rgba(176,255,207,0.25);
+
+  transition:
+  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+  box-shadow 0.35s ease,
+  outline 0.25s ease;
+}
+
+.btn-primary:hover{
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 28px rgba(138,180,255,0.45),
+    0 0 30px rgba(176,255,207,0.35);
+}
+
+.btn-secondary{
+  padding:12px 22px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  color:var(--text);
+
+  transition:
+  transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+  box-shadow 0.35s ease,
+  outline 0.25s ease;
+}
+
+.btn-secondary:hover{
+  background: rgba(255,255,255,0.05);
+  transform: translateY(-2px);
+}
+
+
+
+.hero-sub{
+  font-size:1.15rem;
+  color:var(--muted);
+  margin-bottom:28px;
+}
+
+.hero-actions a{
+  margin-right:16px;
+}
+
+.btn-primary{
+  padding:10px 18px;
+  border-radius:8px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color:#000;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.product-label{
+  font-size:0.68rem;
+  letter-spacing:0.14em;
+  color:rgba(255,255,255,0.55);
+  margin-bottom:12px;
+  text-transform:uppercase;
+}
+
+.product-tag{
+  margin-top:14px;
+  font-size:0.85rem;
+  font-weight:500;
+  color:var(--accent2);
+}
+
+.product.aegon{
+  border:1px solid rgba(176,255,207,0.35);
+  box-shadow: 0 0 20px rgba(176,255,207,0.08);
+}
+.product.verix{
+  border:1px solid rgba(138,180,255,0.35);
+}
+.pricing-card:hover::after{
+  content:"CLICK";
+  position:absolute;
+  bottom:12px;
+  right:16px;
+  font-size:0.7rem;
+  color:var(--accent2);
+  opacity:0.8;
+  letter-spacing:0.1em;
+}
+.btn-secondary{
+  padding:10px 18px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  color:var(--text);
+  text-decoration:none;
+}
+
+.research-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-right: 80px; /* prevents nav overlap */
+}
+
+/* =========================================================
+   INTELLECTUAL LINEAGE
+   ========================================================= */
+
+.lineage-section{
+  max-width: 960px;
+  margin: 72px auto 0 auto;
+  scroll-margin-top: 90px;
+}
+
+.lineage-intro{
+  max-width: 780px;
+  margin-bottom: 32px;
+}
+
+.lineage-kicker{
+  margin-bottom: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.lineage-title{
+  margin: 0 0 16px 0;
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.lineage-summary{
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.lineage-summary strong{
+  color: var(--accent2);
+  font-weight: 600;
+}
+
+.lineage-timeline{
+  position: relative;
+  margin-top: 38px;
+  padding-left: 36px;
+}
+
+.lineage-timeline::before{
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 10px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    var(--accent),
+    rgba(176,255,207,0.55),
+    var(--accent2)
+  );
+  box-shadow: 0 0 14px rgba(138,180,255,0.2);
+}
+
+.lineage-entry{
+  position: relative;
+  margin-bottom: 24px;
+  padding: 22px 24px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.055),
+    rgba(255,255,255,0.025)
+  );
+
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 14px 42px rgba(0,0,0,0.32);
+
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lineage-entry:hover{
+  transform: translateX(5px);
+  border-color: rgba(138,180,255,0.38);
+  box-shadow:
+    0 22px 60px rgba(0,0,0,0.45),
+    0 0 30px rgba(138,180,255,0.08);
+}
+
+.lineage-entry::before{
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: -32px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  background: var(--accent);
+  border: 3px solid var(--bg);
+
+  box-shadow:
+    0 0 0 1px rgba(138,180,255,0.55),
+    0 0 14px rgba(138,180,255,0.55);
+}
+
+.lineage-entry.current{
+  border-color: rgba(176,255,207,0.42);
+
+  background: linear-gradient(
+    180deg,
+    rgba(176,255,207,0.10),
+    rgba(255,255,255,0.025)
+  );
+
+  box-shadow:
+    0 18px 55px rgba(0,0,0,0.42),
+    0 0 34px rgba(176,255,207,0.08);
+}
+
+.lineage-entry.current::before{
+  background: var(--accent2);
+
+  box-shadow:
+    0 0 0 1px rgba(176,255,207,0.65),
+    0 0 18px rgba(176,255,207,0.75);
+}
+
+.lineage-date{
+  margin-bottom: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent2);
+}
+
+.lineage-name{
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.lineage-contribution{
+  margin: 4px 0 12px 0;
+  color: var(--accent);
+  font-size: 0.96rem;
+  font-weight: 500;
+}
+
+.lineage-entry p{
+  max-width: 760px;
+  margin: 0 0 12px 0;
+  color: var(--muted);
+  font-size: 0.97rem;
+  line-height: 1.65;
+}
+
+.lineage-insight{
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.82);
+}
+
+.lineage-insight strong{
+  color: var(--accent2);
+}
+
+.lineage-disclaimer{
+  margin-top: 26px;
+  padding: 18px 20px;
+
+  border-left: 3px solid var(--accent2);
+  border-radius: 0 10px 10px 0;
+
+  background: rgba(176,255,207,0.045);
+
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.lineage-formula{
+  margin: 34px 0 0 0;
+  padding: 18px;
+
+  border: 1px solid rgba(138,180,255,0.22);
+  border-radius: 10px;
+
+  background: #050a18;
+
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: center;
+  color: var(--muted);
+}
+
+.lineage-formula .active{
+  color: var(--accent2);
+  font-weight: 600;
+}
+
+@media (max-width: 700px){
+  .lineage-section{
+    margin-top: 50px;
+  }
+
+  .lineage-title{
+    font-size: 1.65rem;
+  }
+
+  .lineage-timeline{
+    padding-left: 28px;
+  }
+
+  .lineage-timeline::before{
+    left: 7px;
+  }
+
+  .lineage-entry{
+    padding: 18px;
+  }
+
+  .lineage-entry::before{
+    left: -27px;
+  }
+}
+
+  
+/* Homepage hero only */
+.aad-home-hero{
+  box-sizing:border-box; max-width:900px; padding:24px clamp(16px,3vw,28px);
+  border:1px solid var(--line); border-radius:16px;
+  background:linear-gradient(180deg,#111827,#0e1322);
+}
+.aad-home-hero .aad-home-brand{
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:12px; padding-bottom:22px; border-bottom:1px solid var(--line);
+}
+.aad-home-hero .aad-home-brand-name{font-size:1.3rem;font-weight:650;}
+.aad-home-hero .aad-home-nav{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;}
+.aad-home-hero .aad-home-nav a{color:var(--muted);}
+.aad-home-hero .aad-home-intro{padding-top:36px;}
+.aad-home-hero .aad-home-kicker{
+  color:var(--accent2); font-size:.78rem; letter-spacing:.035em;
+  text-transform:uppercase; margin:0 0 12px; font-weight:500;
+}
+.aad-home-hero h1{font-size:clamp(1.8rem,3.3vw,2.9rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 14px;}
+.aad-home-hero .aad-home-subtitle{font-size:clamp(1rem,1.7vw,1.2rem);color:#b8c9e4;margin:0 0 12px;}
+.aad-home-hero .aad-home-description{max-width:780px;margin:0;color:var(--muted);}
+.aad-home-hero .aad-home-diagram{display:block;width:100%;height:auto;margin:36px auto 22px;}
+.aad-home-hero .aad-home-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.aad-home-hero .aad-home-actions a{
+  display:inline-flex;padding:10px 18px;border-radius:24px;border:1px solid var(--line);
+  font-weight:550;font-size:.92rem;color:var(--text);
+}
+.aad-home-hero .aad-home-actions .aad-home-primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));border-color:transparent;color:#0b1020;
+}
+.aad-home-hero .aad-home-commercial{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);}
+.aad-home-hero .aad-home-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.aad-home-hero .aad-home-product-tile{
+  display:flex;flex-direction:column;min-width:0;padding:13px 15px;
+  border:1px solid var(--line);border-radius:9px;transition:border-color .2s ease,background .2s ease;
+}
+.aad-home-hero .aad-home-product-tile:hover,.aad-home-hero .aad-home-product-tile:focus-within{
+  border-color:var(--accent);background:rgba(138,180,255,.04);
+}
+.aad-home-hero .aad-home-product{
+  display:flex;flex-direction:column;gap:3px;color:var(--text);text-decoration:none;
+}
+.aad-home-hero .aad-home-product strong{font-size:1rem;font-weight:550;color:var(--accent);}
+.aad-home-hero .aad-home-product span{font-size:.88rem;color:#b8c9e4;}
+.aad-home-hero .aad-home-product:hover strong{text-decoration:underline;}
+.aad-home-hero .aad-home-product:focus-visible{outline:2px solid var(--accent2);outline-offset:4px;border-radius:3px;}
+.aad-home-hero .aad-home-case{display:flex;flex:1;flex-direction:column;align-items:flex-start;margin-top:12px;padding-top:11px;border-top:1px solid rgba(176,255,207,.22);}
+.aad-home-hero .aad-home-case .case-link{margin-top:auto;color:var(--accent);}
+.aad-home-hero .aad-home-case .case-link+.case-link{margin-top:6px;}
+.aad-home-hero .aad-home-case .case-headline{font-size:.94rem;margin-bottom:12px;}
+@media (min-width:901px) and (max-width:1399px){
+  .aad-home-hero{margin-right:clamp(0px,calc(240px - (100vw - 1080px)/2),240px);}
+}
+@media (max-width:560px){
+  .aad-home-hero .aad-home-products{grid-template-columns:1fr;}
+  .aad-home-hero .aad-home-intro{padding-top:26px;}
+  .aad-home-hero .aad-home-diagram{margin-top:26px;}
+}
+
+  </style>
+  <!-- AEGON industry reference use cases -->
+  <style>
+    .aegon-use-case{position:relative;z-index:1;margin:16px 0 12px;padding:14px 0 4px;border-top:1px solid rgba(176,255,207,.22)}
+    .aegon-use-case .case-year,.aad-home-case .case-year{display:block;color:var(--faint);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+    .aegon-use-case .case-headline,.aad-home-case .case-headline{display:block;color:var(--accent2);font-size:1rem;font-weight:700;line-height:1.35;margin-bottom:6px}
+    .aegon-use-case .case-incident{display:block;color:var(--muted);font-size:.86rem;line-height:1.45;margin-bottom:10px}
+    .aegon-use-case .case-link,.aad-home-case .case-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;background:rgba(176,255,207,.07);border:1px solid rgba(176,255,207,.65);border-radius:7px;padding:8px 12px;color:var(--accent2);font:inherit;font-size:.88rem;font-weight:700;text-align:center;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+    .aegon-use-case .case-link:hover,.aad-home-case .case-link:hover{background:rgba(176,255,207,.16);border-color:var(--accent2);text-decoration:none}
+    .aegon-case-dialog{box-sizing:border-box;width:calc(100% - 32px);max-width:640px;max-height:calc(100% - 32px);overflow:auto;margin:auto;padding:clamp(18px,4vw,28px);background:#101d28;color:var(--text);border:1px solid #719b8e;border-radius:12px;box-shadow:0 0 40px rgba(176,255,207,.15)}
+    .aegon-case-dialog::backdrop{background:rgba(5,10,25,.85);backdrop-filter:blur(6px)}
+    .aegon-case-dialog .case-kicker{color:var(--accent2);font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;margin:0 0 8px}
+    .aegon-case-dialog h2{font-size:1.45rem;line-height:1.3;margin:0 0 8px}
+    .aegon-case-dialog h3{font-size:.98rem;margin:18px 0 6px;color:var(--text)}
+    .aegon-case-dialog p{font-size:.94rem;line-height:1.55;color:var(--muted);margin:0 0 12px}
+    .aegon-case-dialog .case-impact{padding:14px 0;margin:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .aegon-case-dialog .case-metric{display:block;color:var(--accent2);font-size:clamp(1.5rem,5vw,2rem);font-weight:700;line-height:1.2;margin-bottom:5px}
+    .aegon-case-dialog .case-impact p:last-child{margin-bottom:0}
+    .aegon-case-dialog ul{margin:0 0 16px;padding-left:20px;font-size:.87rem;overflow-wrap:anywhere}
+    .aegon-case-dialog .case-limit{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+    .aegon-case-dialog .case-actions{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+    .aegon-case-dialog .case-actions a{color:var(--accent2);font-weight:650}
+    .aegon-case-dialog .case-actions form{margin:0}
+    .aegon-case-dialog .case-close{font:inherit;padding:8px 14px;border:1px solid #719b8e;border-radius:6px;background:none;color:var(--text);cursor:pointer}
+    .aegon-use-case button:focus-visible,.aad-home-case button:focus-visible,.aegon-case-dialog button:focus-visible,.aegon-case-dialog a:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+  </style>
+</head>
+
+
+<body id="top">
+
+<!-- FLOATING NAV (unchanged) -->
+<nav id="floating-nav">
+  <h3>Navigate</h3>
+
+  <div class="nav-group-label">FOUNDATIONS</div>
+
+  <a href="#top">Top</a>
+<a href="#research-overview">Research Overview</a>
+<a href="#academic-recognition">Academic Recognition</a>
+<a href="#research-background">Research Background</a>
+<a href="#intellectual-lineage">Intellectual Lineage</a>
+<a href="#research-methodology">Research Objectives</a>
+
+  <div class="divider"></div>
+
+  <div class="nav-group-label">RESEARCH PROGRAM</div>
+
+  <a href="#flagship-research">Flagship Papers</a>
+  <a href="#research-program">Current Research Program</a>
+  <a href="#mathematical-research">Mathematical Research</a>
+  <a href="#physics">Physics</a>
+  <a href="#research-timeline">Research Timeline</a>
+
+  <div class="divider"></div>
+
+  <div class="nav-group-label">SYSTEMS</div>
+
+  <a href="#why-invariant-systems">Why Deterministic Systems</a>
+  <a href="#who-this-is-for">Applications</a>
+  <a href="#systems">Operational Systems</a>
+  <a href="#system-status">Development Status</a>
+
+  <div class="divider"></div>
+
+  <div class="nav-group-label">LAB</div>
+
+  <a href="#systems-lab">About the Lab</a>
+  <a href="#papers">Papers</a>
+  <a href="research_bibliography.html">Research Bibliography</a>
+</nav>
+
+<!-- TOP BAR (FIXED) -->
+<div class="instrument-bar">
+
+  <div class="instrument-left">
+    <span class="indicator"></span> Systems Online
+  </div>
+
+  <div class="instrument-center">
+    <span id="lab-clock"></span> | Build v1.0
+  </div>
+
+ <div class="instrument-nav">
+  <a href="#research-overview">Foundations</a>
+  <a href="#academic-recognition">Academic Recognition</a>
+  <a href="#research-program">Research Program</a>
+  <a href="#physics">Physics</a>
+  <a href="research_bibliography.html">Bibliography</a>
+  <a href="#why-invariant-systems">Systems</a>
+  <a href="#systems-lab">Laboratory</a>
+  <a href="mailto:adrian@aadsystems.com">Contact</a>
+</div>
+
+</div>
+<header>
+
+  <!-- BRAND / EXECUTABLE MATHEMATICS HERO -->
+  <div class="aad-home-hero">
+    <div class="aad-home-brand">
+      <span class="aad-home-brand-name">AAD Systems™</span>
+      <nav class="aad-home-nav" aria-label="Homepage shortcuts">
+        <a href="#research-program">Research</a>
+        <a href="#systems">Systems</a>
+        <a href="mailto:adrian@aadsystems.com">Contact</a>
+      </nav>
+    </div>
+    <div class="aad-home-intro">
+      <p class="aad-home-kicker">The Mathematical Foundations of Computation</p>
+      <h1>Making Mathematics Executable.</h1>
+      <p class="aad-home-subtitle">Original research in mathematics, computation and mathematical physics.</p>
+      <p class="aad-home-description">AAD Systems develops substantive mathematical research supporting commercial engineering applications in science, finance and critical infrastructure.</p>
+
+      <svg class="aad-home-diagram" viewBox="0 0 736 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="aad-home-diagram-title aad-home-diagram-desc">
+        <title id="aad-home-diagram-title">Mathematical theory, formal systems and applications</title>
+        <desc id="aad-home-diagram-desc">Three areas of AAD Systems research and technology, illustrated with Greek letters and arrows.</desc>
+        <g fill="#161f36" stroke="#456078" stroke-width="2">
+          <rect x="8" y="12" width="214" height="144" rx="14"/>
+          <rect x="261" y="12" width="214" height="144" rx="14"/>
+          <rect x="514" y="12" width="214" height="144" rx="14"/>
+        </g>
+        <g fill="#b0ffcf" font-size="44" font-weight="550" text-anchor="middle">
+          <text x="115" y="72">Σ</text>
+          <text x="368" y="72">Φ</text>
+          <text x="621" y="72">λ</text>
+        </g>
+        <g fill="#e0eaff" font-size="24" font-weight="500" text-anchor="middle">
+          <text x="115" y="123" font-size="19">Mathematical Theory</text>
+          <text x="368" y="123">Formal Systems</text>
+          <text x="621" y="123">Applications</text>
+        </g>
+        <g fill="none" stroke="#8ab4ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M228 84 H254 M245 76 L254 84 L245 92"/>
+          <path d="M481 84 H507 M498 76 L507 84 L498 92"/>
+        </g>
+      </svg>
+
+      <div class="aad-home-actions">
+        <a href="#systems" class="aad-home-primary">Explore Systems</a>
+        <a href="#research-program">View Research</a>
+      </div>
+    </div>
+    <section class="aad-home-commercial" aria-label="Commercial applications">
+      <h2 class="aad-home-kicker">Commercial Applications</h2>
+      <div class="aad-home-products">
+        <div class="aad-home-product-tile">
+          <a class="aad-home-product" href="https://aegon-core.onrender.com/" target="_blank" rel="noopener">
+            <strong>AEGON Core&nbsp;→</strong><span>Infrastructure</span>
+          </a>
+          <div class="aad-home-case">
+            <span class="case-year">Industry reference</span>
+            <strong class="case-headline">When Infrastructure Failure Cascades</strong>
+            <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-core" aria-label="Explore use case: Delta Air Lines / CrowdStrike (2024), AEGON Core" onclick="document.getElementById('aegon-case-core').showModal()">Delta Air Lines / CrowdStrike (2024) →</button>
+          </div>
+        </div>
+        <div class="aad-home-product-tile">
+          <a class="aad-home-product" href="https://aegon-pricing.onrender.com/" target="_blank" rel="noopener">
+            <strong>AEGON Pricing&nbsp;→</strong><span>Financial markets</span>
+          </a>
+          <div class="aad-home-case">
+            <span class="case-year">Industry reference</span>
+            <strong class="case-headline">When Financial Pricing Relationships Break Down</strong>
+            <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-pricing" aria-label="Explore use case: Global Dollar Funding Crisis (2020), AEGON Pricing" onclick="document.getElementById('aegon-case-pricing').showModal()">Global Dollar Funding Crisis (2020) →</button>
+          </div>
+        </div>
+        <div class="aad-home-product-tile">
+          <a class="aad-home-product" href="https://aegon-real-estate.onrender.com/" target="_blank" rel="noopener">
+            <strong>AEGON Real Estate&nbsp;→</strong><span>Institutional transactions</span>
+          </a>
+          <div class="aad-home-case">
+            <span class="case-year">Industry reference</span>
+            <strong class="case-headline">When Real Estate Capital Structures Fail</strong>
+            <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-real-estate" aria-label="Explore use case: 1740 Broadway (2024), AEGON Real Estate" onclick="document.getElementById('aegon-case-real-estate').showModal()">1740 Broadway (2024) →</button>
+          </div>
+        </div>
+        <div class="aad-home-product-tile">
+          <a class="aad-home-product" href="https://aegon-financial-engineering.onrender.com/" target="_blank" rel="noopener">
+            <strong>AEGON Financial Engineering&nbsp;→</strong><span>Mathematical compilation</span>
+          </a>
+          <div class="aad-home-case">
+            <span class="case-year">Industry references</span>
+            <strong class="case-headline">When Hedging and Collateral Structures Fail</strong>
+            <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-financial-engineering" aria-label="Explore use case: Bank of England (2022), AEGON Financial Engineering" onclick="document.getElementById('aegon-case-financial-engineering').showModal()">Bank of England (2022) →</button>
+            <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-financial-engineering" aria-label="Explore use case: Long-Term Capital Management (1998), AEGON Financial Engineering" onclick="document.getElementById('aegon-case-financial-engineering').showModal();document.getElementById('aegon-ltcm-heading').focus();document.getElementById('aegon-ltcm-heading').scrollIntoView({block:'start',behavior:'instant'})">Long-Term Capital Management (1998) →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+<!-- END HERO -->
+
+
+<!-- ====================================================== -->
+<!-- RESEARCH OVERVIEW                                      -->
+<!-- ====================================================== -->
+
+<section class="section" id="research-overview" style="
+  margin-top:48px;
+  max-width:900px;
+">
+
+  <div class="card" style="
+    padding:32px;
+    border:1px solid rgba(176,255,207,0.28);
+    background:linear-gradient(
+      180deg,
+      rgba(176,255,207,0.07),
+      rgba(255,255,255,0.025)
+    );
+  ">
+
+    <div style="
+      font-size:0.72rem;
+      letter-spacing:0.16em;
+      color:var(--faint);
+      text-transform:uppercase;
+      margin-bottom:12px;
+    ">
+      Research Overview
+    </div>
+
+    <h3 style="
+      margin:0 0 18px 0;
+      color:#ffffff;
+      text-transform:none;
+      letter-spacing:-0.02em;
+      font-size:1.65rem;
+    ">
+      Independent Research in the Logical Foundations of Computation
+    </h3>
+
+    <p style="
+      max-width:800px;
+      font-size:1.08rem;
+      color:rgba(255,255,255,0.88);
+    ">
+      <strong>
+        Adrian Diamond conducts independent theoretical research through
+        AAD Systems™, an independent software research laboratory.
+      </strong>
+    </p>
+    <p style="max-width:800px; color:rgba(255,255,255,0.88);">
+      AAD Systems is a mathematics-first technology company developing original mathematical theories, formally verified computational systems and commercial software applications.
+    </p>
+<p style="max-width:800px; margin-top:18px; color:rgba(255,255,255,0.88);">
+  <strong>Research archive and publication history.</strong>
+  The papers presented here constitute a collected body of independent mathematical,
+  scientific, and computational research developed over many years. Many were
+  previously unpublished manuscripts subsequently prepared for public release
+  through AAD Systems in 2026. Their 2026 publication dates identify when the
+  works were made publicly available, not when the underlying research began
+  or the full period over which it was developed.
+</p>
+
+<p style="max-width:800px;">
+  His work develops
+  <span class="highlight">
+    formal theories, runtime architectures, and semantic frameworks
+  </span>
+  that bridge mathematical logic and practical software systems.
+</p>
+
+<div style="
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:28px;
+  margin-top:28px;
+">
+
+  <div>
+    <h4 style="
+      margin:0 0 12px 0;
+      color:#ffffff;
+      font-size:1.08rem;
+    ">
+      Research Areas
+    </h4>
+
+    <ul class="card-list">
+      <li>Logical Foundations</li>
+      <li>Formal Systems</li>
+      <li>Runtime Semantics</li>
+      <li>Program Verification</li>
+      <li>Compiler Architectures</li>
+      <li>Type Theory</li>
+      <li>Executable Formal Methods</li>
+      <li>Mathematical Physics</li>
+      <li>Computational Frameworks</li>
+      <li>Biological Computation</li>
+    </ul>
+  </div>
+
+  <div>
+    <h4 style="
+      margin:0 0 12px 0;
+      color:#ffffff;
+      font-size:1.08rem;
+    ">
+      Current Research
+    </h4>
+
+    <ul class="card-list">
+      <li>
+        <strong>Executable Gödel Encodings</strong> — a verified runtime
+        architecture for executable logical syntax.
+      </li>
+
+      <li>
+        <strong>Executable Σ-Types</strong> — proof-producing runtime
+        semantics for deterministic computation.
+      </li>
+
+           <li>
+        <strong>Repair Algebras and Regenerative Runtimes</strong> — a mathematical framework for
+        regenerative systems and biological computation.
+      </li>
+
+      <li>
+        <strong>CMOS Silicon Algebra</strong> — mathematical models of logic gates and transistor networks.
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+  </div>
+</section>     
+
+<!-- ====================================================== -->
+<!-- RESEARCH PHILOSOPHY                                    -->
+<!-- ====================================================== -->
+<section class="section" id="research-philosophy" style="margin-top:28px; max-width:900px; scroll-margin-top:90px;">
+  <div class="card" style="padding:28px 32px;">
+    <h3 style="margin:0 0 14px 0; color:#ffffff; font-size:1.5rem; letter-spacing:-0.02em; text-transform:none;">Research Philosophy</h3>
+    <p>AAD Systems pursues independent research at the intersection of foundational mathematics, theoretical computer science, and mathematical physics.</p>
+    <p style="margin-bottom:0;">The laboratory emphasizes originality, mathematical rigor and independently evaluable research results, alongside the development of practical computational systems.</p>
+  </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- INDEPENDENT RESEARCH, UNIVERSAL STANDARDS              -->
+<!-- ====================================================== -->
+<section class="section" id="independent-research-standards" style="margin-top:18px; max-width:900px; scroll-margin-top:90px;">
+  <div class="card" style="padding:28px 32px;">
+    <h3 style="margin:0 0 14px 0; color:#ffffff; font-size:1.5rem; letter-spacing:-0.02em; text-transform:none;">Independent Research.&nbsp; Universal Standards</h3>
+    <p>Mathematical scholarship transcends institutional boundaries. Its enduring standards—rigor, originality, intellectual depth, and critical scrutiny—apply equally to independent and university-based research.</p>
+    <p style="margin-bottom:0;">AAD Systems embraces these principles, placing the mathematical substance and significance of its work at the center of its research mission.</p>
+  </div>
+</section>
+
+  <div style="
+  margin-top:36px;
+  max-width:700px;
+  padding:0 18px;
+">
+
+ <div style="
+  margin-top:36px;
+  max-width:720px;
+">
+
+<!-- ====================================================== -->
+<!-- INDEPENDENT RESEARCH / ACADEMIC RECOGNITION            -->
+<!-- ====================================================== -->
+
+<div id="academic-recognition" style="
+  margin-top:28px;
+  margin-bottom:14px;
+  font-size:0.72rem;
+  letter-spacing:0.16em;
+  color:var(--faint);
+  text-transform:uppercase;
+  scroll-margin-top:90px;
+">
+  Independent Research · Academic Recognition
+</div>
+
+<div class="card" style="
+  border:1px solid rgba(176,255,207,0.24);
+  background:linear-gradient(
+    180deg,
+    rgba(176,255,207,0.055),
+    rgba(255,255,255,0.025)
+  );
+">
+
+  <h3 style="
+    margin:0 0 14px 0;
+    color:#ffffff;
+    font-size:1.65rem;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    text-transform:none;
+  ">Independent Research.&nbsp; Academic Recognition</h3>
+
+  <p style="
+    max-width:760px;
+    color:rgba(255,255,255,0.88);
+    font-size:1.05rem;
+    line-height:1.7;
+    margin-bottom:22px;
+  ">
+    Adrian Diamond conducts independent mathematical research through AAD Systems,
+    outside a university faculty appointment.
+  </p>
+
+  <p>
+    His paper, <em>Executable Gödel Encodings: A Verified Runtime for Logical Syntax</em>,
+    has attracted attention within the mathematical logic community, including inclusion
+    in a curated research feed maintained by José A. Alonso and a scholarly reference
+    to Diamond's work as a preprint.
+  </p>
+
+  <p>
+    These acknowledgments represent a significant milestone for an independent
+    researcher: his work has entered scholarly discussions beyond his own research platform.
+  </p>
+
+  <p>
+    AAD Systems continues to pursue a research program connecting established
+    mathematical theory with executable, formally verified systems and practical applications.
+  </p>
+
+  <div style="
+    margin-bottom:12px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+  " class="card-title">
+    Featured in Computational Logic Research Resources
+  </div>
+
+  <p style="
+    margin-top:14px;
+    color:#ffffff;
+    font-weight:600;
+  ">
+    José A. Alonso — University of Seville
+  </p>
+
+  <p>
+    On March 29, 2026, mathematician José A. Alonso independently highlighted
+    <em>Executable Gödel Encodings: A Verified Runtime for Logical Syntax</em>,
+    linking directly to the paper and identifying it with the research areas of
+        Lean theorem proving, interactive theorem proving, logic, and mathematics.
+  </p>
+
+ <div class="links">
+  <a href="https://x.com/Jose_A_Alonso/status/2038288903631708656"
+     target="_blank"
+     rel="noopener noreferrer">
+    View Alonso's post on X →
+  </a>
+
+    <a href="https://github.com/jaalonso/Lecturas_GLC#29-mar-26"
+     target="_blank"
+     rel="noopener noreferrer">
+    View in Alonso's Research Feed →
+  </a>
+
+  <a href="https://jaalonso.github.io/vestigium/posts/2026/03/30-readings_shared_02-29-26/"
+     target="_blank"
+     rel="noopener noreferrer">
+    View in Alonso's Computational Logic Research Notebook →
+  </a>
+</div>
+
+  <div style="
+    margin:24px 0;
+    height:1px;
+    background:var(--line);
+  "></div>
+
+  <div class="card-title">
+    Independent Scholarly Citation
+  </div>
+
+  <p style="
+    margin-top:14px;
+    color:#ffffff;
+    font-weight:600;
+  ">
+    Melih Gümüş — Ankara University
+  </p>
+
+  <p>
+    <em>Executable Gödel Encodings: A Verified Runtime for Logical Syntax</em>
+    is cited in Melih Gümüş’s 2026 preprint,
+    <em>On the Emergence of Boolean Logic from Continuous Truth Dynamics</em>.
+  </p>
+
+  <p>
+    Gümüş references the work in connection with formalized Gödel mechanisms
+    and the transition from symbolic representation and arithmetization to
+    recursive formal systems. His paper examines the conditions under which
+    Gödel-style incompleteness becomes applicable as continuous truth dynamics
+    give rise to discrete symbolic structure.
+  </p>
+
+  <p style="
+    margin-bottom:0;
+    color:var(--faint);
+    font-size:0.9rem;
+  ">
+    Gümüş, M. <em>On the Emergence of Boolean Logic from Continuous Truth Dynamics.</em>
+    Preprints.org, June 1, 2026.
+  </p>
+  <div class="links">
+  <a href="https://www.preprints.org/frontend/manuscript/22c6a3cc158e8cf9002b6a9e49cb7c83/download_pub"
+     target="_blank"
+     rel="noopener noreferrer">
+    Read Gümüş's Paper →
+  </a>
+</div>
+
+</div>
+
+
+<!-- ====================================================== -->
+<!-- RESEARCH BACKGROUND                                    -->
+<!-- ====================================================== -->
+
+<div id="research-background" style="
+  margin-top:36px;
+  margin-bottom:14px;
+  font-size:0.72rem;
+  letter-spacing:0.16em;
+  color:var(--faint);
+  text-transform:uppercase;
+  scroll-margin-top:90px;
+">
+  Research Background
+</div>
+
+<div class="card">
+  <h3 style="
+    margin:0 0 14px 0;
+    color:#ffffff;
+    font-size:1.65rem;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    text-transform:none;
+  ">A Life of the Mind</h3>
+
+  <p>
+    From an early age, Adrian Diamond developed a strong interest in literature,
+    mathematics, and physics. After attending Columbus High School in the Bronx,
+    he entered the University of Chicago as an undergraduate, drawn to its
+    tradition of rigorous intellectual inquiry.
+  </p>
+
+  <p>
+    His professional path led into programming and software development, but
+    his interest in mathematics and physics continued throughout his career.
+    Over the years, he pursued independent research and writing, producing more
+    than one hundred unpublished manuscripts across these fields.
+  </p>
+
+  <p>
+    AAD Systems brings these interests together: decades of independent study,
+    a broad interdisciplinary perspective, and practical experience building
+    software. Its research program seeks to turn established mathematical ideas
+    into executable, formally verified systems—and to discover new connections
+    in the process.
+  </p>
+</div>
+
+<div id="flagship-research" style="
+  margin-top:36px;
+  font-size:0.72rem;
+  letter-spacing:0.16em;
+  color:var(--faint);
+  text-transform:uppercase;
+  margin-bottom:14px;
+  scroll-margin-top:90px;
+">
+FLAGSHIP RESEARCH
+</div>
+
+<div class="card paper">
+
+<div class="card-title">
+Executable Gödel Encodings: A Verified Runtime
+for Logical Syntax
+</div>
+
+<div class="badge" style="margin-left:0;">
+Published
+</div>
+
+<p style="
+  margin-top:16px;
+  margin-bottom:14px;
+  color:var(--accent2);
+  font-size:1.22rem;
+  font-weight:650;
+  line-height:1.5;
+">
+  From metamathematical representation to verified execution:
+  Gödel encoding made logical syntax arithmetically representable.
+  This paper makes encoded syntax operational inside a machine-checked runtime.
+</p>
+
+<p>
+  A milestone in the AAD Systems research program,
+  <em>Executable Gödel Encodings: A Verified Runtime for Logical Syntax</em>
+  moves Gödel encoding from its traditional role as metamathematical machinery
+  into an operational runtime architecture.
+</p>
+
+<p>
+  Logical expressions are no longer treated only as numerical codes through
+  which a formal system can reason about formulas and proofs. They become
+  executable objects that can be encoded, decoded, transformed, substituted,
+  and re-encoded through verified computational mechanisms.
+</p>
+
+<p>
+  The paper establishes a machine-checked correspondence between operations
+  performed on structural syntax and operations performed over its encoded
+  representation. The result is a verified runtime layer connecting logical
+  syntax, executable transformation, and deterministic software infrastructure.
+</p>
+
+<p>
+
+  This architecture does more than support a single implementation: it turns
+  Gödel encoding into reusable software infrastructure. Formal rules can move
+  through an execution pipeline while preserving their machine-checked
+  correspondence with structural syntax. The result is a foundation for
+  deterministic rule engines, verified compilers, Gödel-encoded execution
+  systems, and proof-producing runtimes in which correctness is carried forward
+  as part of execution rather than checked only after the fact.
+</p>
+
+<div style="
+  margin-top:24px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+">
+
+  <div style="
+    margin-bottom:10px;
+    color:#ffffff;
+    font-size:1.08rem;
+    font-weight:600;
+  ">
+    Why This Matters for Modern Systems
+  </div>
+
+  <p>
+    Modern compilers, rule engines, and policy systems are commonly validated
+    through testing, leaving a potential gap between their intended semantics
+    and their actual execution. This work narrows that gap by establishing a
+    machine-checked correspondence between structural syntax and operations
+    performed over its encoded representation.
+  </p>
+
+  <p>
+    The result is a path toward deterministic software in which critical
+    transformations are governed by explicit formal specifications and verified
+    as part of system construction, rather than entrusted to heuristic behavior
+    or checked only after execution.
+  </p>
+
+</div>
+
+<div class="links">
+<a href="https://aadsystems.com/papers/godel_runtime_paper.pdf" data-paper-title="Executable Gödel Encodings: A Verified Runtime for Logical Syntax" data-paper-group="Mathematics" data-paper-tags="Mathematical Logic|Foundations of Mathematics|Gödel|Formal verification" data-paper-meta="Mathematical Logic · Foundations of Mathematics · Gödel Encoding · Formal Verification"
+target="_blank">
+Read Paper →
+</a>
+</div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- EXECUTABLE GODEL ENCODINGS INTERACTIVE COMPANION       -->
+<!-- ====================================================== -->
+
+<div class="card" style="
+  margin-top:16px;
+  border:1px solid rgba(138,180,255,0.30);
+  background:linear-gradient(
+    180deg,
+    rgba(138,180,255,0.07),
+    rgba(255,255,255,0.025)
+  );
+">
+
+<div style="
+  font-size:0.72rem;
+  letter-spacing:0.16em;
+  color:var(--accent);
+  text-transform:uppercase;
+  margin-bottom:10px;
+">
+Interactive Learning Companion
+</div>
+
+<div class="card-title">
+Executable Gödel Encodings — Interactive Companion
+</div>
+
+<p style="
+  margin-top:14px;
+  color:#ffffff;
+  font-weight:500;
+">
+Explore the architecture of the paper through an interactive structural guide
+to executable Gödel encoding and verified logical syntax.
+</p>
+
+<p>
+The companion moves through formal syntax, Gödel encoding, substitution,
+arithmetic simulation, diagonalization, the theorem dependency structure,
+and the runtime interpretation of the resulting machinery.
+</p>
+
+<p style="color:var(--muted);">
+Designed to be used alongside or after the paper, it provides a second path
+through the mathematics by making the relationships between the constructions
+explicit and easier to inspect.
+</p>
+
+<div class="links">
+<a href="https://aadsystems.com/godel_encoding_interactive_companion.html"
+   target="_blank"
+   rel="noopener noreferrer">
+Launch Interactive Companion →
+</a>
+</div>
+
+</div>
+
+<details class="aad-curated-archive" style="margin:24px 0;border:1px solid var(--line);border-radius:12px;padding:16px 20px;"><summary style="cursor:pointer;color:#8ab4ff;font-weight:600;">Additional foundations — executable arithmetization</summary>
+<!-- ====================================================== -->
+<!-- EXECUTABLE ARITHMETIZATION OF SYNTAX                    -->
+<!-- ====================================================== -->
+<div class="card paper" id="executable-arithmetization-of-syntax" style="margin-top:16px;">
+  <div class="card-title">Executable Arithmetization of Syntax: A Verified Runtime for Gödel Coding and Arithmetic Representability</div>
+  <div class="badge" style="margin-left:0;">Published</div>
+  <p style="margin-top:14px;">
+    Develops an executable framework for first-order syntax, explicit Gödel coding,
+    capture-avoiding substitution, and arithmetic representability.
+  </p>
+  <p>
+    Establishes an explicit substitution graph and its numeralwise functional
+    representability in Robinson arithmetic Q, alongside a Python runtime and
+    six machine-verified Lean 4 theorems for the explicit numerical code.
+  </p>
+  <p style="color:var(--muted);">
+    A foundational extension of Executable Gödel Encodings, moving from numerical
+    execution of logical transformations toward arithmetic reasoning about computation itself.
+  </p>
+  <div class="links">
+    <a href="papers/Executable_Arithmetization_of_Syntax_A_Verified_Runtime_for_Godel_Coding_and_Arithmetic_Representability.pdf" data-paper-title="Executable Arithmetization of Syntax: A Verified Runtime for Gödel Coding and Arithmetic Representability" data-paper-group="Mathematics" data-paper-tags="Logic|Gödel|Arithmetic representability|Formal verification" data-paper-meta="Logic · arithmetic representability" target="_blank" rel="noopener noreferrer">Read Paper →</a>
+  </div>
+</div>
+
+</details>
+<!-- ====================================================== -->
+<!-- GODELIZING A DEPENDENT TYPE THEORY                      -->
+<!-- ====================================================== -->
+<div class="card paper" id="godelizing-a-dependent-type-theory" style="margin-top:16px;">
+  <div class="card-title">Gödelizing a Dependent Type Theory</div>
+  <div class="badge" style="margin-left:0;">Published</div>
+  <p style="margin-top:14px;">
+    Develops an exact numerical arithmetization of supported Lean 4 core objects,
+    including expressions, universes, environments, and judgment requests.
+  </p>
+  <p>
+    Establishes a principal theorem program for round-trip correctness, structural
+    certification, canonical representation, and compositional version recoding,
+    with relative soundness for kernel-backed judgment certification.
+  </p>
+  <p style="color:var(--muted);">
+    Extends the Gödel encoding research program to dependent type theory and
+    specifies a prospective Lean 4 architecture for proof-carrying serialization,
+    verified runtimes, and kernel certification of LLM-generated candidate terms.
+    Executable realization and machine verification remain future work.
+  </p>
+  <div class="links">
+    <a href="papers/GDTT_Final_Audited_2026_12_01.pdf" data-paper-title="Gödelizing a Dependent Type Theory" data-paper-group="Mathematics" data-paper-tags="Logic|Gödel|Type theory|Formal verification" data-paper-meta="Logic · dependent type theory · arithmetization" target="_blank" rel="noopener noreferrer">Read Paper →</a>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+<!-- SEMANTIC COHOMOLOGY AND GODEL ENCODING                  -->
+<!-- ====================================================== -->
+<div class="card paper" id="semantic-cohomology-and-godel-encoding" style="margin-top:16px;">
+  <div class="card-title">Cohomological Structures and Gödel Encoding: Local Representation, Global Consistency, and Gluing Obstructions</div>
+  <div class="badge" style="margin-left:0;">Published</div>
+  <p style="margin-top:14px;">
+    Integrates exact Gödel encoding with Čech obstruction theory to investigate
+    when locally valid semantic representations can be assembled into a globally
+    coherent realization.
+  </p>
+  <p>
+    Establishes five principal mathematical theorems on obstruction vanishing,
+    compatibility preservation, cohomological transport, re-encoding invariance,
+    and semantic gluing under explicit structural and algebraic hypotheses.
+    Distinguishes compatible local lifting from global assembly and semantic uniqueness.
+  </p>
+  <p style="color:var(--muted);">
+    Includes finite constructions, executable correction and obstruction-certificate
+    procedures, and computational regression checks. General Lean kernel verification
+    remains future work.
+  </p>
+  <div class="links">
+    <a href="papers/Cohomological_Structures_and_Godel_Encoding.pdf" data-paper-title="Cohomological Structures and Gödel Encoding: Local Representation, Global Consistency, and Gluing Obstructions" data-paper-group="Mathematics" data-paper-tags="Gödel|Cohomology|Semantics|Descent" data-paper-meta="Gödel encoding · cohomology · gluing" target="_blank" rel="noopener noreferrer">Read Paper →</a>
+  </div>
+</div>
+
+<div class="card" style="margin:18px 0;"><div class="card-title">Complete Research Bibliography</div><p>Explore all research papers by subject, including mathematics, physics and applications.</p><div class="links"><a href="research_bibliography.html">Browse Complete Bibliography →</a></div></div>
+<details class="aad-curated-archive" style="margin:24px 0;border:1px solid var(--line);border-radius:12px;padding:16px 20px;"><summary style="cursor:pointer;color:#8ab4ff;font-weight:600;">Additional mathematical papers and research companions</summary>
+<!-- ====================================================== -->
+<!-- GODELIAN RECURSIVE INCOMPLETENESS                     -->
+<!-- ====================================================== -->
+<div class="card paper" id="godelian-recursive-incompleteness" style="margin-top:16px;">
+  <div class="card-title">
+    Gödelian Recursive Incompleteness: Dynamics, Extension, and Invariants of Formal Systems
+  </div>
+  <div class="badge" style="margin-left:0;">Published</div>
+  <p style="margin-top:14px;">
+    A mathematical investigation of recursive incompleteness, formal-system
+    extensions, presentation dependence, delayed divergence, and structural invariants.
+  </p>
+  <p>
+    Accompanied by an interactive mathematical laboratory and a Lean 4
+    verification repository containing machine-checked supporting results.
+  </p>
+  <div class="links">
+    <a href="https://aadsystems.com/papers/Godelian_Recursive_Incompleteness.pdf" data-paper-title="Gödelian Recursive Incompleteness: Dynamics, Extension, and Invariants of Formal Systems" data-paper-group="Mathematics" data-paper-tags="Logic|Gödel" data-paper-meta="Logic · incompleteness"
+       target="_blank" rel="noopener noreferrer">Read Paper →</a>
+    <a href="https://aadsystems.com/godelian_contextual_certification_lab.html"
+       target="_blank" rel="noopener noreferrer">Launch Interactive Lab →</a>
+  </div>
+  <p style="margin-top:12px; color:var(--faint); font-size:0.85rem;">
+    Lean 4: Phase 1 verified; verification repository private; arithmetic formalization ongoing. The interactive
+    laboratory is a finite illustrative model, not a proof of the manuscript's arithmetic claims.
+  </p>
+</div>
+
+<!-- ====================================================== -->
+<!-- EXACT DIVERGENCE-AMPLIFICATION COROLLARY                -->
+<!-- ====================================================== -->
+<div class="card paper" id="godelian-divergence-amplification" style="margin-top:16px;">
+  <div class="card-title">An Exact Divergence-Amplification Corollary in Gödelian Trace Dynamics</div>
+  <div class="badge" style="margin-left:0;">Published</div>
+  <p style="margin-top:14px;">
+    Derives an exact divergence-amplification law for Gödelian trace dynamics
+    from the arbitrary-delay theorem in Gödelian Recursive Incompleteness.
+  </p>
+  <p>
+    Establishes exact pairwise ultrametric distances, a compact convergent-sequence
+    subspace, a sharp Lipschitz constant of two for the successor shift, and
+    sensitive dependence at the ordinary Peano-arithmetic progression.
+  </p>
+  <div class="links">
+    <a href="papers/Godelian_Divergence_Amplification.pdf" data-paper-title="An Exact Divergence-Amplification Corollary in Gödelian Trace Dynamics" data-paper-group="Mathematics" data-paper-tags="Logic|Gödel|Dynamical systems|Ultrametrics" data-paper-meta="Logic · trace dynamics · ultrametric topology" target="_blank" rel="noopener noreferrer">Read Paper →</a>
+  </div>
+</div>
+
+<div class="card paper" style="margin-top:16px;">
+
+<div class="card-title">
+Executable Σ-Types: A Runtime for Proof-Carrying State Transitions via Gödel Encoding
+</div>
+
+<div class="badge" style="margin-left:0;">
+Published
+</div>
+
+<p>
+Proof-carrying runtime semantics where every execution step produces a
+certified state transition.
+</p>
+
+<div class="links">
+<a href="https://aadsystems.com/papers/Executable-sigma-types.pdf" data-paper-title="Executable Σ-Types: A Runtime for Proof-Carrying State Transitions via Gödel Encoding" data-paper-group="Mathematics" data-paper-tags="Type theory|Gödel" data-paper-meta="Type theory · runtime semantics"
+target="_blank">
+Read Paper →
+</a>
+
+<a href="#" onclick="openSigmaModal(); return false;">
+Launch Runtime →
+</a>
+
+</div>
+
+</div>
+
+<div class="card paper" style="margin-top:16px;">
+
+<div class="card-title">
+Continuous Gödel Encodings: Toward a Theory of Executable Symmetry
+</div>
+
+<div class="badge" style="margin-left:0;">
+Published
+</div>
+
+<p>
+Develops a topological representation framework for transporting continuous
+transformations, group actions, composition laws, and invariants to encoded
+state spaces, while distinguishing structural transport from computable execution.
+</p>
+
+<div class="links">
+  <a href="https://aadsystems.com/papers/Continuous_Godel_Encodings.pdf" data-paper-title="Continuous Gödel Encodings: Toward a Theory of Executable Symmetry" data-paper-group="Mathematics" data-paper-tags="Gödel|Symmetry" data-paper-meta="Gödel encoding · symmetry"
+     target="_blank" rel="noopener noreferrer">Read Paper →</a>
+</div>
+
+</div>
+
+<div class="card paper" style="margin-top:16px;">
+
+<div class="card-title">
+Repair Algebras and Regenerative Runtimes:
+Mathematical Models of Biological Regeneration
+</div>
+
+<div class="badge" style="margin-left:0;">
+Published
+</div>
+
+<p>
+A mathematical framework for modeling biological systems as regenerative
+runtimes governed by repair operations, viability conditions and formally defined recovery processes.
+</p>
+
+<div class="links">
+<a href="https://aadsystems.com/papers/Repair_Algebras_and_Regenerative_Runtimes.pdf" data-paper-title="Repair Algebras and Regenerative Runtimes: Mathematical Models of Biological Regeneration" data-paper-group="Mathematics" data-paper-tags="Repair|Semantics" data-paper-meta="Repair algebra · biological computation"
+   target="_blank"
+   rel="noopener noreferrer">
+Read Paper →
+</a>
+</div>
+
+</div>
+
+ <div class="card paper" style="margin-top:16px;">
+
+<div class="card-title">
+CMOS Silicon Algebra:
+Mathematical Models of Logic Gates and Transistor Networks
+</div>
+
+<div class="badge" style="margin-left:0;">
+Published
+</div>
+
+<p>
+Mathematical analysis of logic gates, complementary transistor networks, circuit equivalence and physical realization.
+</p>
+
+<div class="links">
+<a href="https://aadsystems.com/papers/CMOS_Silicon_Algebra.pdf" data-paper-title="CMOS Silicon Algebra: Mathematical Models of Logic Gates and Transistor Networks" data-paper-group="Applications" data-paper-tags="Compilers|Semantics" data-paper-meta="Compiler algebra · CMOS"
+   target="_blank"
+   rel="noopener noreferrer">
+Read Paper →
+</a>
+</div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- FORMAL-STATE-AUGMENTED LANGUAGE MODELS                 -->
+<!-- ====================================================== -->
+<div class="card paper" id="formal-state-augmented-language-models" style="margin-top:16px;">
+  <div class="card-title">
+    Formal-State-Augmented Language Models: Deterministic Control of State Transitions
+  </div>
+  <div class="badge" style="margin-left:0;">Published</div>
+  <p style="margin-top:14px;">
+    Separates probabilistic language-model proposals from authorized state changes.
+    An external deterministic executor checks admissibility and enforces specified
+    state invariants under explicit assumptions.
+  </p>
+  <p>
+    Includes an executable reference monitor, bounded tests, and an interactive
+    demonstration. The formal guarantees are conditional on
+    the stated execution assumptions; the evaluation is not a live LLM study.
+  </p>
+  <div class="links">
+    <a href="papers/Formal_State_Augmented_Language_Models.pdf" data-paper-title="Formal-State-Augmented Language Models: Deterministic Control of State Transitions" data-paper-group="Applications" data-paper-tags="AI|Semantics" data-paper-meta="Formal AI · controlled state transitions" target="_blank" rel="noopener noreferrer">Read Paper →</a>
+    <a href="Formal_State_Architecture_Demo.html" target="_blank" rel="noopener noreferrer">Launch Interactive Demo →</a>
+  </div>
+</div>
+
+
+<!-- ====================================================== -->
+<!-- PROOF-CARRYING STATE TRANSITIONS                       -->
+<!-- ====================================================== -->
+<div class="card paper" id="proof-carrying-state-transitions" style="margin-top:16px;">
+  <div class="card-title">
+    Proof-Carrying State Transitions for Reliable AI Systems
+  </div>
+  <div class="badge" style="margin-left:0;">Published</div>
+  <p style="margin-top:14px;">
+    What can an independent auditor actually verify after an AI system proposes
+    a state change? This paper establishes a formal distinction between
+    authorization, consistency of a recorded transition history, and evidence
+    that a state change was actually committed.
+  </p>
+  <p>
+    Develops a proof-carrying transition architecture with portable certificates,
+    Merkle inclusion witnesses, and independent offline verification. An executable
+    Python reference implementation passes 18 automated tests while explicitly
+    identifying the limits of authorization evidence and unauthenticated
+    execution records.
+  </p>
+  <div class="links">
+    <a href="https://aadsystems.com/papers/Proof_Carrying_State_Transitions_for_Reliable_AI_Systems.pdf" data-paper-title="Proof-Carrying State Transitions for Reliable AI Systems" data-paper-group="Applications" data-paper-tags="AI|Semantics" data-paper-meta="Formal AI · proof-carrying transitions"
+       target="_blank" rel="noopener noreferrer">Read Paper →</a>
+  </div>
+</div>
+
+<!-- ====================================================== -->
+<!-- COMPILER-MEDIATED REASONING FOR LARGE LANGUAGE MODELS  -->
+<!-- ====================================================== -->
+<div class="card paper" id="compiler-mediated-reasoning" style="margin-top:16px;">
+  <div class="card-title">Compiler-Mediated Reasoning for Large Language Models</div>
+  <div class="badge" style="margin-left:0;">Published</div>
+  <p style="margin-top:14px;">
+    Separates probabilistic language-model proposals from operational authority through
+    a typed intermediate language, independent verification, explicit capabilities,
+    and guarded transactional execution.
+  </p>
+  <p>
+    Establishes static admission, type and invariant preservation, controlled termination,
+    and source-to-target semantic correspondence. Includes a deterministic Python prototype,
+    five Lean 4 machine-verified theorems for a quota specialization, and a controlled
+    comparison of three execution architectures.
+  </p>
+  <div class="links">
+    <a href="papers/Compiler_Mediated_Reasoning_for_Large_Language_Models.pdf" data-paper-title="Compiler-Mediated Reasoning for Large Language Models" data-paper-group="Applications" data-paper-tags="AI|Compilers|Type theory|Semantics|Formal verification" data-paper-meta="Formal AI · verified compilation" target="_blank" rel="noopener noreferrer">Read Paper →</a>
+  </div>
+</div>
+
+<!-- CHESS SEMANTIC SYSTEM RESEARCH PAPER -->
+<div class="card paper" id="chess-semantic-system-paper" style="margin-top:16px;">
+  <div class="card-title">Mathematical Foundations of Chess Strategy</div>
+  <p style="color:var(--accent2);font-weight:600;margin:9px 0 3px;">An Algebraic Framework for Failure, Repair, and Adversarial Strategy</p>
+  <div class="badge" style="margin-left:0;">Research Paper</div>
+  <p style="margin-top:14px;">A mathematical calculus of chess failure classes, guarded repairs, adversarial strategies, transfer of verified plans, positional persistence, and checkable explanations.</p>
+  <p>Accompanied by an interactive browser-based Chess Lab that instantiates five formal predicates and evaluates legal opponent replies.</p>
+  <div class="links">
+    <a href="papers/Mathematical_Foundations_of_Chess_Strategy.pdf" data-paper-title="Mathematical Foundations of Chess Strategy: An Algebraic Framework for Failure, Repair, and Adversarial Strategy" data-paper-group="Mathematics" data-paper-tags="Semantics|Repair" data-paper-meta="Chess · strategic analysis" target="_blank" rel="noopener noreferrer" style="color:var(--accent2);font-weight:700;text-decoration:underline;text-underline-offset:4px;">Read the Mathematical Paper →</a>
+    <a href="chess-lab.html">Launch Chess Lab →</a>
+  </div>
+</div>
+
+</details>
+<!-- CHESS LAB — FEATURED RESEARCH COMPANION -->
+<section id="chess-lab-feature" class="section" style="margin-top:36px;max-width:1020px;scroll-margin-top:90px;">
+  <div class="card" style="padding:30px 34px;border:1px solid rgba(176,255,207,0.42);background:linear-gradient(120deg,rgba(138,180,255,0.13),rgba(176,255,207,0.07) 68%,rgba(255,255,255,0.02));box-shadow:0 18px 65px rgba(0,0,0,0.35),0 0 45px rgba(138,180,255,0.08);">
+    <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.76rem;letter-spacing:0.14em;color:var(--accent2);text-transform:uppercase;margin-bottom:12px;">AAD Systems Research · Interactive Chess Lab</div>
+    <h3 style="text-transform:none;letter-spacing:-0.035em;font-size:clamp(1.3rem,2.1vw,1.75rem);line-height:1.18;color:#ffffff;margin:0 0 14px;">Exploring the Mathematical Structure of Chess</h3>
+    <p style="font-size:0.93rem;color:var(--accent2);margin:0 0 13px;">Interactive companion to <em>Mathematical Foundations of Chess Strategy</em></p>
+    <p style="font-size:1.12rem;color:rgba(255,255,255,0.88);max-width:830px;margin:0 0 15px;">Enter chess moves, identify structural vulnerabilities, compare competing repairs, and inspect the opponent's legal counter-responses.</p>
+    <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.82rem;letter-spacing:0.04em;color:var(--accent2);margin:18px 0 25px;">POSITION · STRATEGIC ANALYSIS · LEGAL RESPONSES</div>
+    <p style="font-size:0.98rem;line-height:1.6;color:rgba(255,255,255,0.82);margin:0 0 20px;max-width:790px;"><strong style="color:#ffffff;">The research paper is the mathematical foundation.</strong> Read the formal definitions, repair algebras, and adversarial analysis, or explore strategic examples in the Chess Lab.</p>
+    <div class="hero-actions" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+      <a class="btn-primary" href="chess-lab.html" style="font-size:0.9rem;padding:8px 14px;line-height:1.3;">Launch Interactive Chess Lab</a>
+      <a class="btn-primary" href="papers/Mathematical_Foundations_of_Chess_Strategy.pdf" target="_blank" rel="noopener noreferrer" style="font-size:0.9rem;padding:8px 14px;line-height:1.3;background:linear-gradient(90deg,#b0ffcf,#8ab4ff);box-shadow:0 6px 22px rgba(176,255,207,0.32),0 0 22px rgba(176,255,207,0.20);">Read the Mathematical Paper ↗</a>
+    </div>
+    <div style="margin-top:21px;font-size:0.86rem;color:var(--faint);">Live mathematical prototype · Five-predicate ontology · Bounded opponent-response analysis</div>
+  </div>
+</section>
+<!-- END CHESS LAB FEATURE -->
+
+  <!-- STACK NAV -->
+  <div class="stack-nav" style="
+    margin-top:24px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size:0.9rem;
+    max-width:720px;
+    line-height:1.6;
+  ">
+    <a href="#sft-layer">Foundational Research</a><br>
+    <a href="#cohomology-layer">Cohomology and Geometry</a><br>
+    <a href="#srrc-layer">Compiler Systems</a>
+  </div>
+
+
+<div style="
+  margin-top:40px;
+  height:1px;
+  width:100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.12),
+    transparent
+  );
+"></div>
+
+</div>
+</div>
+</header>
+
+<main>
+<!-- INTELLECTUAL LINEAGE -->
+<section class="section lineage-section" id="intellectual-lineage">
+
+  <div class="lineage-intro">
+
+    <div class="lineage-kicker">
+      Intellectual Foundations
+    </div>
+
+    <h3 class="lineage-title">
+      From Logical Types to Verified Execution
+    </h3>
+
+    <p class="lineage-summary">
+      AAD Systems research participates in a lineage extending from the
+      logical hierarchy of Bertrand Russell, through typed computation,
+      proofs-as-programs, and dependent type theory, toward
+      <strong>Gödel-encoded executable systems and proof-producing runtimes.</strong>
+    </p>
+
+  </div>
+
+  <div class="lineage-timeline">
+
+    <article class="lineage-entry">
+
+      <div class="lineage-date">1908</div>
+
+      <h4 class="lineage-name">
+        Bertrand Russell
+      </h4>
+
+      <div class="lineage-contribution">
+        Theory of Types · Logical Stratification
+      </div>
+
+      <p>
+        Russell introduced a hierarchy of logical levels to prevent paradoxes
+        caused by unrestricted self-reference. Before a statement could be
+        evaluated as true or false, it first had to be recognized as belonging
+        to a valid logical type.
+      </p>
+
+      <div class="lineage-insight">
+        <strong>Foundational question:</strong>
+        Is this expression logically well formed?
+      </div>
+
+    </article>
+
+
+    <article class="lineage-entry">
+
+      <div class="lineage-date">1940</div>
+
+      <h4 class="lineage-name">
+        Alonzo Church
+      </h4>
+
+      <div class="lineage-contribution">
+        Simple Type Theory · Typed Lambda Calculus
+      </div>
+
+      <p>
+        Church united type structure with a formal calculus of functions,
+        application, abstraction, and reduction. Types became more than
+        restrictions on logical language: they became rules governing
+        computation.
+      </p>
+
+      <div class="lineage-insight">
+        <strong>Computational advance:</strong>
+        Types can govern how formal operations are performed.
+      </div>
+
+    </article>
+
+
+    <article class="lineage-entry">
+
+      <div class="lineage-date">1930s–1969</div>
+
+      <h4 class="lineage-name">
+        Haskell Curry &amp; William Howard
+      </h4>
+
+      <div class="lineage-contribution">
+        The Curry–Howard Correspondence
+      </div>
+
+      <p>
+        Curry and Howard exposed a deep structural correspondence between
+        propositions and types, and between proofs and programs. A proof of
+        an implication can be understood as a function that transforms
+        evidence of one proposition into evidence of another.
+      </p>
+
+      <div class="lineage-insight">
+        <strong>Central insight:</strong>
+        Proof construction and program construction share the same formal structure.
+      </div>
+
+    </article>
+
+
+    <article class="lineage-entry">
+
+      <div class="lineage-date">1971–1984</div>
+
+      <h4 class="lineage-name">
+        Per Martin-Löf
+      </h4>
+
+      <div class="lineage-contribution">
+        Intuitionistic Dependent Type Theory
+      </div>
+
+      <p>
+        Martin-Löf developed a constructive type theory in which propositions,
+        types, and proofs can depend on particular values. Computation could
+        therefore return not only a result, but evidence specifically concerning
+        the validity of that result.
+      </p>
+
+      <div class="lineage-insight">
+        <strong>New power:</strong>
+        A computed value can carry its own value-specific proof.
+      </div>
+
+    </article>
+
+
+    <article class="lineage-entry current">
+
+      <div class="lineage-date">2025–Present · Current Research Direction</div>
+
+      <h4 class="lineage-name">
+        Adrian Diamond
+      </h4>
+
+      <div class="lineage-contribution">
+        Executable Gödel Encodings · Proof-Producing Runtime Systems
+      </div>
+
+      <p>
+        Diamond’s research investigates Gödel encodings as operational
+        representations for formally verified computation. Logical syntax is
+        encoded, decoded, transformed, substituted, and executed through
+        deterministic mechanisms whose correctness properties are formally
+        established.
+      </p>
+
+      <p>
+        The research investigates mathematical guarantees for computation, including
+        formally specified state transitions and evidence of correctness. The objective
+        is to establish precise conditions under which computational results can be verified.
+      </p>
+
+      <div class="lineage-insight">
+        <strong>Research objective:</strong>
+        Verifiable computational results under explicit mathematical assumptions.
+      </div>
+
+    </article>
+
+  </div>
+
+  <div class="lineage-formula">
+    Russell → Church → Curry–Howard → Martin-Löf →
+    <span class="active">Executable Gödel Encodings</span>
+  </div>
+
+    <div class="lineage-disclaimer">
+    This timeline identifies the intellectual traditions on which the current
+    research builds. It does not claim that the historical importance of ongoing
+    work has already been established. The contribution is presented through its
+    papers, formal constructions, implementations, and independently evaluable
+    results.
+  </div>
+
+</section>
+
+<section
+  class="section"
+  id="research-methodology"
+  style="scroll-margin-top:90px;"
+>
+  <div class="lineage-kicker">
+    Research Objectives
+  </div>
+
+    <h3 class="lineage-title">
+    Mathematical Research and Computational Systems
+  </h3>
+
+  <p style="max-width:760px;">
+    AAD Systems pursues original results in mathematics, theoretical computer
+    science and mathematical physics.
+  </p>
+
+  <p style="max-width:760px;">
+    The research program includes formal logic, algebra, geometry, compiler
+    theory and verification, with applications in scientific and institutional
+    computing.
+  </p>
+
+  <p style="max-width:760px;">
+    Published papers, formal results and software demonstrations provide
+    opportunities for independent evaluation.
+  </p>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ARCH STRIP -->
+
+<section class="section">
+
+  <div class="grid" style="
+  max-width:1200px;
+  margin:0 auto;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+">
+
+<div class="card product aegon" style="background: linear-gradient(180deg, rgba(176,255,207,0.08), rgba(255,255,255,0.02));">
+
+  <div class="product-label">INFRASTRUCTURE</div>
+
+  <h4>AEGON Core</h4>
+
+  <p>
+    Evaluates infrastructure conditions and identifies classes of system failure.
+  </p>
+
+  <div class="product-tag">
+    Infrastructure correctness engine
+  </div>
+
+  <div class="aegon-use-case">
+    <span class="case-year">2024 · Industry reference</span>
+    <strong class="case-headline">When Infrastructure Failure Cascades</strong>
+    <span class="case-incident">The CrowdStrike outage and its impact on Delta Air Lines.</span>
+    <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-core" aria-label="Explore use case: AEGON Core, 2024" onclick="document.getElementById('aegon-case-core').showModal()">Explore Use Case →</button>
+  </div>
+
+  <div class="links" style="margin-top:10px;">
+    <a href="https://aegon-core.onrender.com/" target="_blank">Application</a>
+    <a href="https://aadsystems.com/papers/The_AEGON_Core_Algebra.pdf" data-paper-title="The AEGON Core Algebra: A Finite Algebra of Failure Classes" data-paper-group="Applications" data-paper-tags="Compilers|Algebra" data-paper-meta="Infrastructure · algebra" target="_blank">Paper</a>
+    <a href="https://aegon-core.onrender.com/static/documentation.html" target="_blank" rel="noopener">Documentation</a>
+
+  </div>
+
+</div>
+ 
+
+    <div class="card product verix">
+  <div class="product-label">FINANCIAL SYSTEMS</div>
+
+  <h4>VERIX</h4>
+
+  <p>
+    Deterministic verification of trading logic and execution systems,
+    preventing drift and catastrophic misinterpretation.
+  </p>
+
+  <div class="product-tag">
+    Financial verification engine
+  </div>
+</div>
+<div class="card product aegon" style="background: linear-gradient(180deg, rgba(176,255,207,0.08), rgba(255,255,255,0.02));">
+
+  <div class="product-label">FINANCIAL SYSTEMS</div>
+
+  <h4>
+    AEGON Pricing
+  </h4>
+
+  <p>
+    Deterministic evaluation of pricing structure across financial systems,
+    identifying invariant violations and admissible trade resolutions.
+  </p>
+
+  <p style="color:var(--muted);">
+    Enforces consistency across options, FX, and forward markets by evaluating
+    structural relationships rather than predicting outcomes.
+  </p>
+
+  <p style="color:var(--accent2); font-weight:500;">
+    Invariant violations yield executable arbitrage constructions.
+  </p>
+
+  <div class="product-tag">
+    Deterministic pricing + arbitrage construction engine
+  </div>
+
+  <p style="
+    margin-top:10px;
+    color:var(--accent2);
+    font-size:0.85rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing:0.04em;
+  ">
+  </p>
+
+  <p style="color:var(--faint); font-size:0.85rem;">
+    Example: Put-Call parity violation → constructed hedge trade
+  </p>
+<button type="button" onclick="openArbModal()" aria-haspopup="dialog" aria-controls="arb-modal" style="display:block;width:100%;box-sizing:border-box;margin:14px 0 8px;padding:12px 14px;border:1px solid #b0ffcf;border-radius:8px;background:#b0ffcf;color:#10252b;font:inherit;font-size:1.1rem;font-weight:700;text-align:center;cursor:pointer;">
+  Explore Deterministic Arbitrage Construction →
+</button>
+
+  <div class="aegon-use-case">
+    <span class="case-year">2020 · Industry reference</span>
+    <strong class="case-headline">When Financial Pricing Relationships Break Down</strong>
+    <span class="case-incident">The March 2020 global dollar funding crisis.</span>
+    <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-pricing" aria-label="Explore use case: AEGON Pricing, 2020" onclick="document.getElementById('aegon-case-pricing').showModal()">Explore Use Case →</button>
+  </div>
+
+  <div class="links" style="margin-top:10px;">
+<a href="https://aegon-pricing.onrender.com/" target="_blank">Application</a>
+<a href="https://aegon-pricing.onrender.com/static/documentation.html" target="_blank">Documentation</a>
+<a href="https://aegon-pricing.onrender.com/static/pricing.html" target="_blank">Pricing</a>
+  </div>
+  </div>
+
+<!-- ===== AEGON REAL ESTATE — RESEARCH PREPRINT ===== -->
+
+<div class="card product aegon" style="
+  border:1px solid rgba(176,255,207,0.45);
+  background:linear-gradient(180deg, rgba(176,255,207,0.08), rgba(255,255,255,0.02));
+  box-shadow:0 0 24px rgba(176,255,207,0.12);
+">
+  <div class="product-label">INSTITUTIONAL REAL ESTATE ENGINEERING</div>
+  <h4>AEGON Real Estate <span class="badge">Live</span></h4>
+
+  <p>
+    A mathematical architecture for discovering, synthesizing, optimizing and
+    verifying admissible real estate financial structures, from financing and
+    capital allocation to tax-sensitive valuation and liquidity constraints.
+  </p>
+
+  <p style="color:var(--muted);">
+    The research integrates typed financial transformations, constrained
+    optimization, temporal economics and independently verifiable value
+    attribution. A worked hypothetical benchmark illustrates the potential
+    economic effects of refinancing and leverage optimization.
+  </p>
+
+  <div class="product-tag">
+    Financial structuring + optimization engine · Deployed application
+  </div>
+
+  <p style="color:var(--faint); font-size:0.85rem; margin-top:10px;">
+    Public research preprint · December 6, 2026 · 25 pages · Hosted workspace · Licensed evaluation by inquiry
+  </p>
+
+  <div class="aegon-use-case">
+    <span class="case-year">2024 · Industry reference</span>
+    <strong class="case-headline">When Real Estate Capital Structures Fail</strong>
+    <span class="case-incident">The liquidation of the mortgage on 1740 Broadway, Manhattan.</span>
+    <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-real-estate" aria-label="Explore use case: AEGON Real Estate, 2024" onclick="document.getElementById('aegon-case-real-estate').showModal()">Explore Use Case →</button>
+  </div>
+
+  <div class="links" style="margin-top:10px;">
+    <a href="https://aegon-real-estate.onrender.com/">Application</a>
+    <a href="https://aegon-real-estate.onrender.com/pricing.html">Licensing &amp; Pricing</a>
+    <a href="https://aadsystems.com/papers/AEGON_Real_Estate.pdf"
+       data-paper-title="AEGON Real Estate — Financial Structuring and Optimization Engine"
+       data-paper-group="Applications"
+       data-paper-tags="Financial Engineering|Optimization|Real Estate"
+       data-paper-meta="Financial engineering · research preprint"
+       target="_blank" rel="noopener">Read Paper →</a>
+  </div>
+</div>
+
+<!-- ===== AEGON FINANCIAL ENGINEERING — V1.0 ===== -->
+
+<div class="card product aegon" style="
+  border:1px solid rgba(176,255,207,0.45);
+  background:linear-gradient(180deg, rgba(176,255,207,0.08), rgba(255,255,255,0.02));
+  box-shadow:0 0 24px rgba(176,255,207,0.12);
+">
+  <div class="product-label">INSTITUTIONAL FINANCIAL ENGINEERING</div>
+  <h4>AEGON Financial Engineering <span class="badge">v1.0 Live</span></h4>
+  <p style="color:#b0ffcf;font-size:1.16rem;font-weight:700;margin-bottom:8px;">Construct. Verify. Certify.</p>
+  <p>A deterministic mathematical environment for hedge funds, quantitative trading firms and institutional financial research.</p>
+  <p style="color:var(--muted);">Construct financial strategies, synthesize hedges, identify structural failures and independently verify mathematical results under declared model assumptions.</p>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 0;margin:16px 0;border-top:1px solid rgba(176,255,207,0.2);border-bottom:1px solid rgba(176,255,207,0.2);">
+    <div><strong style="display:block;color:#b0ffcf;font-size:1.65rem;">14</strong><span style="font-size:.86rem;color:var(--muted);">Financial workbenches</span></div>
+    <div><strong style="display:block;color:#b0ffcf;font-size:1.65rem;">5</strong><span style="font-size:.86rem;color:var(--muted);">Mathematical fragments</span></div>
+    <div><strong>AFE Language</strong><div style="font-size:.86rem;color:var(--muted);margin-top:4px;">Declarative financial programming</div></div>
+    <div><strong>AFE Compiler</strong><div style="font-size:.86rem;color:var(--muted);margin-top:4px;">Mathematical synthesis and verification</div></div>
+  </div>
+  <p>Designed to complement existing institutional systems or serve as a foundational quantitative research environment.</p>
+  <a href="https://aegon-financial-engineering.onrender.com/demo.html" style="display:block;box-sizing:border-box;margin:18px 0 6px;padding:12px 14px;border:2px solid #b0ffcf;border-radius:8px;background:#b0ffcf;color:#10252b;font-weight:700;text-align:center;text-decoration:none;">Launch Free Demo Workspace</a>
+  <p style="color:var(--muted);font-size:.85rem;text-align:center;margin:6px 0 16px;">No registration or license key required.</p>
+  <div class="aegon-use-case">
+    <span class="case-year">2022 · Industry reference</span>
+    <strong class="case-headline">When Hedging and Collateral Structures Fail</strong>
+    <span class="case-incident">The UK pension fund hedging crisis.</span>
+    <button type="button" class="case-link" aria-haspopup="dialog" aria-controls="aegon-case-financial-engineering" aria-label="Explore use case: AEGON Financial Engineering, 2022" onclick="document.getElementById('aegon-case-financial-engineering').showModal()">Explore Use Case →</button>
+  </div>
+
+  <div class="links" style="margin-top:10px;">
+    <a href="https://aegon-financial-engineering.onrender.com/">Application</a>
+    <a href="https://aegon-financial-engineering.onrender.com/pricing.html">Licensing &amp; Pricing</a>
+    <a href="https://aadsystems.com/papers/Mathematical_Foundations_of_Financial_Engineering.pdf"
+       data-paper-title="Mathematical Foundations of Financial Engineering: Hedge Fund Strategies and Portfolio Engineering"
+       data-paper-group="Applications"
+       data-paper-tags="Financial Engineering|Semantics|Optimization|Compilers|Risk"
+       data-paper-meta="Financial engineering · research preprint"
+       target="_blank" rel="noopener">Read Paper →</a>
+  </div>
+  <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(176,255,207,0.2);">
+    <div class="product-label">SUPPORTING RESEARCH</div>
+    <p style="color:#b0ffcf;font-size:1.08rem;font-weight:700;margin:6px 0 3px;">Mathematical Foundations of Financial Engineering</p>
+    <p style="color:var(--muted);font-style:italic;margin:0 0 6px;">Hedge Fund Strategies and Portfolio Engineering</p>
+    <p style="color:var(--faint);font-size:.85rem;margin:0;">Research preprint · December 2026 · 75 pages</p>
+  </div>
+</div>
+
+<!-- ===== NEW AEGON CARDS ===== -->
+
+<div class="card product aegon">
+  <div class="product-label">FINANCIAL SYSTEMS</div>
+
+  <h4>
+    AEGON FX
+    <span class="badge">Upcoming</span>
+  </h4>
+
+  <p>
+    Deterministic enforcement of covered interest parity across global FX markets,
+    identifying structural mispricing and constructing executable arbitrage flows.
+  </p>
+
+  <div class="product-tag">
+    FX arbitrage + parity enforcement engine
+  </div>
+</div>
+
+
+<div class="card product aegon">
+  <div class="product-label">FINANCIAL SYSTEMS</div>
+
+  <h4>
+    AEGON Futures
+    <span class="badge">Upcoming</span>
+  </h4>
+
+  <p>
+    Deterministic evaluation of cost-of-carry relationships across futures curves,
+    isolating convergence trades under strict pricing invariants.
+  </p>
+
+  <div class="product-tag">
+    Futures convergence + carry arbitrage engine
+  </div>
+</div>
+
+
+<div class="card product aegon" style="
+  border:1px solid rgba(176,255,207,0.45);
+  box-shadow: 0 0 30px rgba(176,255,207,0.18);
+">
+
+  <div class="product-label">FLAGSHIP SYSTEM</div>
+
+  <h4>
+    AEGON Cross-Asset
+    <span class="badge">Upcoming</span>
+  </h4>
+
+  <p>
+    Institutional-grade cross-market analytics engine spanning FX, options, and futures,
+    enforcing cross-market structural consistency and exposing capital-efficient arbitrage structures.
+  </p>
+
+  <p style="color:var(--accent2); font-weight:500;">
+    Global structure enforcement across asset classes.
+  </p>
+
+  <div class="product-tag">
+    Cross-asset arbitrage + structural consistency engine
+  </div>
+</div>
+
+<!-- ===== END NEW CARDS ===== -->
+
+  </div>
+
+</section>
+
+
+<section class="section" id="why-invariant-systems">
+
+
+
+  <h3>Why Deterministic Systems</h3>
+
+  <p style="max-width:760px;">
+    Modern systems fail not because of missing data, but because of inconsistent structure.
+    Most tools approximate, predict, or react after failure occurs.
+  </p>
+
+  <p style="
+  margin-top:18px;
+  font-size:1.05rem;
+  color:var(--accent2);
+    <p style="max-width:760px;">
+    Many system failures arise from inconsistent structure rather than insufficient
+    data. Many tools are designed to predict, approximate, or detect problems after
+    they emerge.
+  </p>
+
+  <p style="
+  margin-top:18px;
+  font-size:1.05rem;
+  color:var(--accent2);
+  font-weight:500;
+  max-width:760px;
+">
+AAD Systems develops deterministic systems intended to prevent specified classes
+of structural failure by enforcing explicit invariants before execution.
+</p>
+
+  <p style="max-width:760px;">
+    The systems developed in this lab evaluate formally specified structure
+    directly, providing deterministic behavior where the governing assumptions
+    and invariants are defined.
+  </p>
+
+  <p style="max-width:760px;">
+    This enables:
+  </p>
+
+  <p style="max-width:760px; color:var(--muted);">
+    • deterministic evaluation of specified system behavior<br>
+    • prevention of defined structural failure modes<br>
+    • consistent interpretation across defined environments
+  </p>
+
+  <p style="margin-top:16px; color:var(--accent2); max-width:760px;">
+    These systems are designed for environments where correctness, stability, and interpretability are non-negotiable.
+  </p>
+
+
+</section>
+
+
+
+<section class="section" id="who-this-is-for">
+
+  <h3>Applications — Infrastructure & Financial Systems</h3>
+
+  <div class="grid" style="margin-top:18px; grid-template-columns: repeat(2, 1fr);">
+
+    <div class="card" id="infrastructure">
+      <h4>Infrastructure Systems</h4>
+      <p>
+        Deterministic evaluation of system state, configuration, and failure modes.
+        Eliminates ambiguity in monitoring, classification, and operational decision-making.
+      </p>
+      <p style="color:var(--muted);">
+        Relevant to cloud infrastructure, distributed systems, and large-scale platforms.
+      </p>
+      <p style="color:var(--accent2); font-weight:500;">
+  Cloud · Distributed Systems · Platform Engineering
+</p>
+    </div>
+
+    <div class="card" id="finance">
+      <h4>Finance & Trading Systems</h4>
+      <p>
+        Deterministic evaluation of trading logic, signals, and execution rules.
+Prevents drift, inconsistency, and misinterpretation across market regimes.
+      </p>
+      <p style="color:var(--muted);">
+        Applicable to hedge funds, quantitative systems, and risk infrastructure.
+      </p>
+      <p style="color:var(--accent2); font-weight:500;">
+  Hedge Funds · Quant Systems · Execution Infrastructure
+</p>
+    </div>
+
+  </div>
+
+</section>
+
+  <section class="section">
+  <h3>Research Areas</h3>
+  <p>
+    Compiler Systems · Infrastructure Systems · Mathematical Physics
+  </p>
+</section>
+
+<div class="research-divider">
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+</div>
+
+<section class="section">
+
+<h3>Research Output Monitor</h3>
+
+<div class="status-strip">
+
+  <div class="status-row">
+    <span>Standalone Compiler Systems</span>
+    <span class="status active" data-site-count="compilers">INDEXING</span>
+  </div>
+
+  <div class="status-row">
+    <span>Application Systems (Catalogue)</span>
+    <span class="status active" data-site-count="applications">INDEXING</span>
+  </div>
+
+  <div class="status-row">
+    <span>Commercial AEGON Portfolio</span>
+    <span class="status active" data-site-count="aegon">INDEXING</span>
+  </div>
+
+  <div class="status-row">
+    <span>Research Papers</span>
+    <span class="status active" id="paper-count-monitor" data-site-count="papers">INDEXING</span>
+  </div>
+
+  <div class="status-row">
+    <span>Verification Systems</span>
+    <span class="status active">VERIX / AEGON</span>
+  </div>
+
+  <div class="status-row">
+  <span>Next Research Target</span>
+  <span class="status dev">Transformer Algebra Compiler</span>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+  <h3>About the Lab</h3>
+
+  <p>
+    AAD Systems™ is an independent research laboratory developing
+    deterministic compilers and formal computational systems.
+  </p>
+
+  <p>
+    Research spans three structural layers:
+  </p>
+
+  <p>
+    • Compiler Systems<br>
+    • Infrastructure Systems<br>
+    • Mathematical Foundations of Invariance and Symmetry
+  </p>
+</section>
+<section class="section" id="systems-lab">
+
+  <h3>Systems Lab — Research and Technology</h3>
+
+  <p>
+    The Systems Lab develops deterministic computational systems, compilers
+    and verification technologies.
+  </p>
+
+  <p style="font-size:1.05rem; color:var(--accent2); font-weight:500; max-width:720px;">
+    AEGON is designed to prevent specified classes of structural failure by enforcing
+    invariant system-state constraints before execution.
+</p>
+
+ <p>
+  Deterministic compilers preserve specified mathematical invariants throughout computational execution.
+</p>
+
+<p style="
+  margin-top:22px;
+  font-size:1.05rem;
+  color:var(--accent2);
+  font-weight:500;
+  max-width:760px;
+">
+Computational correctness and reliability are central research objectives.
+</p>
+
+<p>
+  Research includes mathematical models of system consistency, formal
+  specification and verification.
+</p>
+
+  <p>
+Current work includes semantic compilers, verification engines, 
+<span style="color:var(--accent2); font-weight:500;">
+Gödel-based execution systems
+</span>, and regime-theoretic physical models.
+  </p>
+
+</section>
+
+<section class="section">
+  <h3>Research Standards</h3>
+
+  <p style="font-size:1.1rem; color:var(--accent2); max-width:720px;">
+    Originality, mathematical rigor and independently evaluable results.
+  </p>
+
+  <p>
+    Research and software are presented through publications, specifications
+    and demonstrations appropriate to each project.
+  </p>
+</section>
+
+<section class="section" id="research-program">
+<div class="section-divider"></div>
+ <h3>Current Research Program</h3>
+
+  
+
+  <p>
+The current research program spans mathematical physics, geometry, logic,
+type theory, compiler theory and computation.
+</p>
+
+<p>
+The projects below represent the laboratory's active research directions,
+including mathematical foundations, computational systems and verification technologies.
+</p>
+
+  <div class="grid" style="margin-top:18px;">
+
+    <div class="card">
+      <h4>Foundations of Mathematics &amp; Computation</h4>
+      <p>
+        Research in mathematical logic, Gödel encoding and formal computational systems.
+      </p>
+      <div class="links">
+        <a href="https://aadsystems.com/papers/godel_runtime_paper.pdf">Gödel Encodings</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Deterministic Infrastructure Systems</h4>
+      <p>
+        Executable systems enforcing invariant structure in operational environments. 
+        Systems are deterministic, auditable, and structurally complete.
+      </p>
+      <div class="links">
+  <a href="https://aegon-core.onrender.com/">AEGON Core</a>
+</div>
+    </div>
+
+        <div class="card">
+      <h4>Classical and Quantum Compiler Systems</h4>
+      <p>
+        Compiler architectures for deterministic program construction, quantum compilation,
+        and executable semantic systems.
+      </p>
+
+      <p style="color:var(--muted);">
+        Replaces heuristic transformation steps, where appropriate, with formally
+        defined rules whose behavior can be inspected and verified.
+      </p>
+
+      <div class="links">
+        <a href="https://ecasm.aadsystems.com/">eCASM</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Regenerative Runtimes &amp; Biological Computation</h4>
+      <p>
+        Formal models of repair, viability, semantic restoration, and regeneration
+        expressed through composable transformations and runtime semantics.
+      </p>
+      <div class="links">
+        <a href="https://aadsystems.com/papers/Repair_Algebras_and_Regenerative_Runtimes.pdf">Repair Algebras</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Relativity & Regime Theory</h4>
+      <p>
+        Reformulation of physical theories as regime systems in which meaning 
+        is defined by invariance under transformation.
+      </p>
+      <div class="links">
+        <a href="https://aadsystems.com/papers/A_Structural_Formulation_of_Special_Relativity.pdf" data-paper-title="A Structural Formulation of Special Relativity: Lorentz Symmetry and Observational Equivalence" data-paper-group="Physics" data-paper-tags="Relativity|Semantics" data-paper-meta="Relativity · Lorentz symmetry">A Structural Formulation of Special Relativity</a>
+        <a href="https://aadsystems.com/papers/The_Relativity_Principle__Regime_Formulation___Invariance__Meaning__and_Regime_Structure.pdf" data-paper-title="The Relativity Principle: Regime Formulation, Invariance, Meaning, and Regime Structure" data-paper-group="Physics" data-paper-tags="Relativity|Invariance" data-paper-meta="Relativity · invariance">Relativity Principle</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+<section class="section" id="system-status">
+  <h3>Development Status</h3>
+
+  <div class="status-strip">
+    <div class="status-row">
+      <span>eCASM Compiler</span>
+      <span class="status active" data-system-status="eCASM Compiler">ACTIVE</span>
+    </div>
+
+    <div class="status-row">
+      <span>AEGON Core</span>
+      <span class="status active" data-system-status="AEGON Core">ACTIVE</span>
+    </div>
+
+    <div class="status-row">
+      <span>AEGON Policy Compiler</span>
+      <span class="status research" data-system-status="AEGON Policy Compiler">RESEARCH</span>
+    </div>
+
+<div class="status-row">
+  <span>VERIX Compiler</span>
+  <span class="status dev" data-system-status="VERIX Compiler">DEVELOPMENT</span>
+</div>
+<div class="status-row">
+  <span>Standalone Compiler Systems</span>
+  <span class="status active" data-site-count="compilers">INDEXING</span>
+</div>
+<div class="status-row">
+  <span>Application Systems (Catalogue)</span>
+  <span class="status active" data-site-count="applications">INDEXING</span>
+</div>
+<div class="status-row">
+  <span>Research Papers</span>
+  <span class="status active" id="paper-count" data-site-count="papers">INDEXING</span>
+</div>
+    <div class="status-row">
+  <span>Transformer Algebra Compiler</span>
+  <span class="status dev" data-system-status="Transformer Algebra Compiler">PLANNED</span>
+</div>
+  </div>
+</section>
+<section class="section" id="systems-console">
+  <h3>Systems Console</h3>
+
+  <div class="terminal-panel">
+
+    <div class="terminal-header">
+      AAD SYSTEMS — OPERATIONAL DASHBOARD
+    </div>
+
+    <table class="terminal-table">
+
+      <tr>
+        <th>System</th>
+        <th>Status</th>
+      </tr>
+
+      <tr data-system-kind="compiler" data-system-href="https://ecasm.aadsystems.com/" data-system-description="Compiler">
+        <td>eCASM Compiler</td>
+        <td class="status-active">ONLINE</td>
+      </tr>
+
+      <tr data-system-kind="application" data-system-href="#systems-console" data-system-description="Application">
+        <td>LinkPilot</td>
+        <td class="status-active">ONLINE</td>
+      </tr>
+
+      <tr data-system-kind="application" data-system-portfolio="aegon" data-system-href="https://aegon-core.onrender.com/" data-system-description="Infrastructure">
+        <td>AEGON Core</td>
+        <td class="status-active">ONLINE</td>
+      </tr>
+
+      <tr data-system-kind="compiler" data-system-href="#systems" data-system-description="Policy compiler specification">
+        <td>AEGON Policy Compiler</td>
+<td class="status-dev">SPECIFICATION</td>
+      </tr>
+
+      <tr data-system-kind="application" data-system-href="#systems" data-system-description="Verification">
+  <td>VERIX Core</td>
+  <td class="status-dev">DEVELOPMENT</td>
+</tr>
+
+<tr data-system-kind="compiler" data-system-href="#systems-console" data-system-description="Compiler">
+  <td>VERIX Compiler</td>
+  <td class="status-dev">DEVELOPMENT</td>
+</tr>
+
+     <tr data-system-kind="compiler" data-system-href="#systems-console" data-system-description="Compiler">
+  <td>Transformer Algebra Compiler</td>
+  <td class="status-dev">PLANNED</td>
+</tr>
+
+      <tr data-system-kind="compiler" data-system-href="#systems" data-system-description="Compiler research">
+        <td>CMOS Silicon Compiler</td>
+        <td class="status-dev">RESEARCH</td>
+      </tr>
+
+    
+      <tr data-system-kind="application" data-system-portfolio="aegon" data-system-href="https://aegon-pricing.onrender.com/" data-system-description="Finance / trading">
+        <td>AEGON Pricing</td>
+        <td class="status-active">ONLINE</td>
+      </tr>
+
+      <tr data-system-kind="application" data-system-portfolio="aegon" data-system-href="https://aegon-real-estate.onrender.com/demo.html" data-system-description="Institutional real estate finance">
+        <td>AEGON Real Estate</td>
+        <td class="status-active">ONLINE</td>
+      </tr>
+
+      <tr data-system-kind="application" data-system-portfolio="aegon" data-system-href="https://aegon-financial-engineering.onrender.com/demo.html" data-system-description="Institutional financial engineering">
+        <td>AEGON Financial Engineering</td>
+        <td class="status-active">ONLINE</td>
+      </tr>
+
+      <tr data-system-kind="application" data-system-href="#systems-console" data-system-description="Finance / FX">
+        <td>AEGON FX</td>
+        <td class="status-dev">UPCOMING</td>
+      </tr>
+
+      <tr data-system-kind="application" data-system-href="#systems-console" data-system-description="Finance / futures">
+        <td>AEGON Futures</td>
+        <td class="status-dev">UPCOMING</td>
+      </tr>
+
+      <tr data-system-kind="application" data-system-href="#systems-console" data-system-description="Finance / cross-asset">
+        <td>AEGON Cross-Asset</td>
+        <td class="status-dev">UPCOMING</td>
+      </tr>
+    </table>
+<div style="margin-top:10px;">
+AAD SYSTEMS OPERATIONAL LAYER READY <span class="cursor">_</span>
+</div>
+  </div>
+</section>
+
+<section class="section" id="research-timeline" style="scroll-margin-top:90px;">
+  <h3>Research Timeline</h3>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <span class="year">2024</span>
+      <span class="event">Development of the eCASM algebraic compiler framework</span>
+    </div>
+
+    <div class="timeline-item">
+      <span class="year">2025</span>
+      <span class="event">Creation of the AEGON Core semantic infrastructure engine</span>
+    </div>
+
+    <div class="timeline-item">
+      <span class="year">Mar 2026</span>
+      <span class="event">Publication of Executable Gödel Encodings: A Verified Runtime for Logical Syntax</span>
+    </div>
+
+    <div class="timeline-item">
+      <span class="year">Apr 2026</span>
+      <span class="event">Publication of Executable Σ-Types and proof-carrying runtime semantics</span>
+    </div>
+
+    <div class="timeline-item">
+      <span class="year">2026</span>
+      <span class="event">Publication of the Special Relativity Regime Compiler (SRRC)</span>
+    </div>
+
+    <div class="timeline-item">
+      <span class="year">Sep 2026</span>
+      <span class="event">Publication of Repair Algebras and Regenerative Runtimes and release of the Interactive Gödel Companion</span>
+    </div>
+
+    <div class="timeline-item">
+  <span class="year">Sep 2026</span>
+  <span class="event">Publication of Transformer Algebra: Mathematical Structures of Transformer Architectures</span>
+</div>
+
+<div class="timeline-item">
+  <span class="year">Sep 2026</span>
+  <span class="event">Publication of CMOS Silicon Algebra: Mathematical Models of Logic Gates and Transistor Networks</span>
+</div>
+
+<div class="timeline-item">
+  <span class="year">Dec 2026</span>
+  <span class="event">Release of the AEGON Real Estate research preprint and deployment of the financial structuring and optimization application</span>
+</div>
+
+<div class="timeline-item">
+  <span class="year">Dec 2026</span>
+  <span class="event">Release of Mathematical Foundations of Financial Engineering: Hedge Fund Strategies and Portfolio Engineering and deployment of AEGON Financial Engineering</span>
+</div>
+
+<div class="timeline-item">
+  <span class="year">Dec 2026</span>
+  <span class="event">Completion of the four-product AEGON portfolio: Core, Pricing, Real Estate and Financial Engineering</span>
+</div>
+
+<div class="timeline-item">
+  <span class="year">Future</span>
+  <span class="event">Transformer Algebra and CMOS Silicon compiler implementation remain prospective research directions</span>
+</div>
+
+  </div>
+</section>
+
+<!-- COMPILERS -->
+<div class="research-divider" style="margin-top:40px;">
+  <div class="bar"></div>
+  <div class="bar"></div>
+  <div class="bar"></div>
+</div>
+
+<section class="section" id="systems">    <h3>Operational Systems</h3>
+    <p>
+      AAD Systems builds compilers as semantic artifacts—deterministic, auditable, and structurally complete.
+
+    </p>
+
+    <div class="grid">
+
+      <div class="card">
+  <h4>AEGON Policy Compiler <span class="badge">Specification</span></h4>
+  <p class="muted">The AEGON Policy Compiler: Algebraic Models of Policy Construction</p>
+  <p>
+    A formally defined deterministic compiler that maps AEGON failure semantics
+    into canonical policy algebra. Currently specified at the mathematical level,
+    with implementation forthcoming.
+  </p>
+  <div class="links">
+<a href="#" onclick="alert('Application coming soon'); return false;">Application</a>
+  <a href="https://aadsystems.com/papers/The_AEGON_Policy_Compiler.pdf" data-paper-title="The AEGON Policy Compiler: Algebraic Models of Policy Construction" data-paper-group="Applications" data-paper-tags="Compilers|Semantics" data-paper-meta="Policy compilers" target="_blank">Paper</a>
+<a href="#" onclick="alert('Documentation coming soon'); return false;">Documentation</a>
+</div>
+      </div>
+
+            <div class="card">
+        <h4>AEGON Core</h4>
+        <p>
+  Deterministic engine that classifies live system state into a finite,
+  invariant failure ontology.
+</p>
+
+<p style="color:var(--muted);">
+  Identifies defined structural failure conditions through explicit state
+  classification rather than heuristic scoring.
+</p>
+
+<p style="color:var(--accent2); font-weight:500;">
+  Designed for infrastructure settings where reducing ambiguity, outage risk,
+  and operational inconsistency is important.
+</p>
+        <div class="links">
+  <a href="https://aegon-core.onrender.com/" target="_blank" rel="noopener">Application</a>
+  <a href="https://aadsystems.com/papers/The_AEGON_Core_Algebra.pdf" target="_blank" rel="noopener">Paper</a>
+  <a href="https://aegon-core.onrender.com/static/documentation.html" target="_blank" rel="noopener">Documentation</a>
+      </div>
+</div>
+      <div class="card">
+  <h4>Transformer Algebra <span class="badge">Published</span></h4>
+  <p class="muted">Mathematical Structures of Transformer Architectures</p>
+
+  <p>
+    A compositional semantics and compiler framework for transformer architectures,
+    introducing a typed Transformer Intermediate Representation (TIR), certified
+    architecture transformations, and representation-aware backend compilation.
+  </p>
+
+  <p style="color:var(--muted);">
+    Establishes semantic-preservation guarantees for source transformations,
+    backend lowering, end-to-end compiler pipelines, and finite-precision execution.
+  </p>
+
+  <div class="links">
+    <a href="https://aadsystems.com/papers/Transformer_Algebra.pdf" data-paper-title="Transformer Algebra: Mathematical Structures of Transformer Architectures" data-paper-group="Applications" data-paper-tags="Compilers|Algebra" data-paper-meta="Transformer algebra"
+       target="_blank"
+       rel="noopener noreferrer">
+      Read Paper →
+    </a>
+  </div>
+</div>
+<div class="card">
+  <h4>VERIX Core <span class="badge">Upcoming</span></h4>
+  <p>
+  Deterministic verification engine for rule systems, strategies, and execution logic.
+</p>
+
+<p style="color:var(--muted);">
+  Checks whether outcomes satisfy defined structural constraints and invariants.
+</p>
+
+<p style="color:var(--accent2); font-weight:500;">
+  Designed for trading and financial systems where execution logic must remain
+  consistent under defined transformations.
+</p>
+  <div class="links">
+  <a href="https://blah161.github.io/godel-numbering/docs/verix-pricing.html">Pricing</a>
+</div>
+</div>
+      <div class="card">
+  <h4>CMOS Silicon Compiler <span class="badge">Research</span></h4>
+
+  <p>
+    Research into logic-gate synthesis, complementary CMOS networks and circuit correctness.
+  </p>
+
+  <div class="links">
+    <a href="https://aadsystems.com/papers/CMOS_Silicon_Algebra.pdf"
+       target="_blank"
+       rel="noopener noreferrer">
+      Foundational Paper
+    </a>
+  </div>
+</div>
+
+    </div>
+  </section>
+
+<!-- MATHEMATICAL RESEARCH -->
+<section class="section" id="mathematical-research" style="scroll-margin-top:90px;">
+  <div class="section-divider"></div>
+
+  <h3>Mathematical Research</h3>
+
+  <p style="max-width:760px;">
+    The mathematical research program spans logic, type theory, mathematical physics,
+    cohomology, and geometric structures, with an emphasis on invariance,
+    transformation, and executable formal systems.
+  </p>
+
+  <div class="grid" style="margin-top:22px;">
+
+    <div class="card">
+      <h4>Mathematical Logic</h4>
+      <p>
+        Formal systems, Gödel encodings, proof structure, and deterministic
+        representations of logical syntax.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Type Theory & Runtime Semantics</h4>
+      <p>
+        Executable Σ-types, dependent structures, proof-producing execution,
+        and formal semantics realized directly within computational runtimes.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Mathematical Physics</h4>
+      <p>
+        Research in relativity, invariant field theory, regime structure,
+        gauge-theoretic models, and the mathematical foundations of physical invariance.
+      </p>
+    </div>
+
+    <div class="card">
+      <h4>Cohomology & Geometry</h4>
+      <p>
+        Cohomological obstructions, algebraic and geometric structure,
+        continuous symmetry, and transformation systems defined over structured spaces.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- PHYSICS — FIRST-CLASS RESEARCH PROGRAM                 -->
+<!-- ====================================================== -->
+<details class="aad-curated-archive" style="margin:24px 0;border:1px solid var(--line);border-radius:12px;padding:16px 20px;"><summary style="cursor:pointer;color:#8ab4ff;font-weight:600;">Mathematical physics, foundational results and executable research — extended research archive</summary>
+<section class="section" id="physics" style="scroll-margin-top:90px;">
+  <div class="section-divider"></div>
+
+  <div style="font-size:0.72rem; letter-spacing:0.16em; color:var(--faint); text-transform:uppercase; margin-bottom:10px;">
+    Physics Research
+  </div>
+
+  <h3>Mathematical Physics &amp; Executable Physical Theory</h3>
+
+  <p style="max-width:800px;">
+    AAD Systems investigates physical theory through symmetry, invariance, geometry,
+    regime structure, cohomological obstruction, and executable mathematical systems.
+    Current work spans relativity, gauge theory, quantum field theory, continuous
+    symmetry, and geometric formulations of physical law.
+  </p>
+
+  <p style="max-width:800px; color:var(--accent2); font-weight:500;">
+    Research in relativity, gauge theory, quantum field theory and mathematical geometry.
+  </p>
+
+  <div class="grid" style="margin-top:22px;">
+
+    <div class="card paper">
+      <h4>Special Relativity Regime Compiler (SRRC)</h4>
+      <div class="card-tags"><span class="tag">Relativity</span><span class="tag">Invariance</span><span class="tag">Compiler</span></div>
+      <p>
+        Expresses relativistic physics as an executable transformation system,
+        isolating invariant structure under Lorentz transformations.
+      </p>
+      <div class="links">
+        <a href="https://aadsystems.com/papers/Special_Relativity_Regime_Compiler__SRRC_.pdf" data-paper-title="Special Relativity Regime Compiler (SRRC)" data-paper-group="Physics" data-paper-tags="Relativity|Compilers" data-paper-meta="Relativity · compiler" target="_blank" rel="noopener">Read Paper →</a>
+      </div>
+    </div>
+
+    <div class="card paper">
+      <h4>Gauge Theory as Cohomological Obstruction</h4>
+      <div class="card-tags"><span class="tag">Gauge Theory</span><span class="tag">Cohomology</span><span class="tag">Geometry</span></div>
+      <p>
+        Models gauge systems through local-to-global consistency, with obstruction
+        determining whether local physical structure admits global realization.
+      </p>
+      <div class="links">
+        <a href="https://aadsystems.com/papers/gauge_obstruction.pdf" data-paper-title="Gauge Theory as Cohomological Obstruction" data-paper-group="Physics" data-paper-tags="Cohomology|Gauge" data-paper-meta="Gauge theory · cohomology" target="_blank" rel="noopener">Read Paper →</a>
+      </div>
+    </div>
+
+    <div class="card paper">
+      <h4>A Structural Formulation of Quantum Field Theory</h4>
+      <div class="card-tags"><span class="tag">QFT</span><span class="tag">Symmetry</span><span class="tag">Invariance</span></div>
+      <p>
+        Studies fields, symmetry, observables and the constraints governing physical configurations.
+      </p>
+      <div class="links">
+        <a href="https://aadsystems.com/papers/A_Structural_Formulation_of_Quantum_Field_Theory.pdf" data-paper-title="A Structural Formulation of Quantum Field Theory: Fields, Symmetry, and Observables" data-paper-group="Physics" data-paper-tags="Quantum|Invariance" data-paper-meta="Quantum field theory · invariance" target="_blank" rel="noopener">Read Paper →</a>
+      </div>
+    </div>
+
+    <div class="card paper">
+      <h4>Einstein Equations as Global Constraint Laws</h4>
+      <div class="card-tags"><span class="tag">General Relativity</span><span class="tag">Geometry</span><span class="tag">Curvature</span></div>
+      <p>
+        Interprets curvature and the Einstein equations through global consistency
+        constraints arising from local geometric structure.
+      </p>
+      <div class="links">
+        <a href="https://aadsystems.com/papers/einstein_equations.pdf" data-paper-title="Einstein Equations as Global Constraint Laws" data-paper-group="Physics" data-paper-tags="Relativity|Geometry" data-paper-meta="General relativity · geometry" target="_blank" rel="noopener">Read Paper →</a>
+      </div>
+    </div>
+
+    <div class="card paper">
+      <h4>The Inevitability of Lie Algebras from Continuous Symmetry</h4>
+      <div class="card-tags"><span class="tag">Lie Theory</span><span class="tag">Continuous Symmetry</span><span class="tag">RG</span></div>
+      <p>
+        Develops the structural emergence of Lie algebras from continuous symmetry
+        and its connection to invariant physical and geometric structure.
+      </p>
+      <div class="links">
+        <a href="https://aadsystems.com/papers/Inevitability_of_Lie_Algebras_from_Continuous_Symmetry_and_Its_Renormalization_Group_Analogue.pdf" data-paper-title="The Inevitability of Lie Algebras from Continuous Symmetry and Its Renormalization Group Analogue" data-paper-group="Mathematics" data-paper-tags="Symmetry|Algebra" data-paper-meta="Lie algebras · symmetry" target="_blank" rel="noopener">Read Paper →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="section" id="sft-layer">
+<h3>Flagship Research — Foundational Results</h3>
+<p style="max-width:760px;">
+These papers present results in mathematics, mathematical physics, logic
+and geometry.
+</p>
+  <p style="max-width:760px;">
+    Selected foundational publications are available below.
+  </p>
+
+  <div class="grid" style="margin-top:18px;">
+    <!-- Foundational paper grid -->
+
+    <!-- STRING THEORY PAPER -->
+<div class="card paper" style="border:1px solid rgba(255,180,120,0.35);">
+  <h4>
+    Cohomological Models in String Theory
+    <span class="badge">Geometry · Gauge Theory · Cohomology</span>
+  </h4>
+
+  <p>
+A cohomological formulation of transformation structures on worldsheets and gauge fields.
+  </p>
+
+  <p>
+    Models local structures as extended objects with transformations along worldsheets.<br>
+    Studies topological obstructions to global compatibility.
+  </p>
+
+  <div class="links">
+    <a href="https://aadsystems.com/papers/Cohomological_Models_in_String_Theory.pdf" data-paper-title="Cohomological Models in String Theory: Worldsheets, Gauge Fields, and Topological Obstructions" data-paper-group="Physics" data-paper-tags="Cohomology|Gauge" data-paper-meta="String theory · cohomological models"
+       target="_blank" rel="noopener">
+       Read Paper
+    </a>
+</div>
+</div>
+
+    <!-- GODEL PAPER -->
+    <div class="card paper" style="border:1px solid rgba(138,180,255,0.35);">
+      <h4>
+        Executable Gödel Encodings
+        <span class="badge">Logic · Computation · Invariance</span>
+      </h4>
+
+      <p>
+        Investigates Gödel numbering and verified operations on logical syntax.
+        The paper presents mathematical constructions and their computational interpretation.
+      </p>
+
+      <div class="links">
+        <a href="https://aadsystems.com/papers/godel_runtime_paper.pdf"
+           target="_blank" rel="noopener">
+           Read Paper
+        </a>
+      </div>
+    </div>
+
+    <!-- COHOMOLOGY PAPER -->
+    <div id="cohomology-layer" class="card paper" style="border:1px solid rgba(176,255,207,0.35);">
+      <h4>
+  Cohomological Obstructions to Global Consistency
+  <span class="badge">Geometry · Cohomology · Black Holes</span>
+</h4>
+
+<p>
+A cohomological formulation of local-to-global obstruction problems in spacetime,
+with a proposed physical interpretation in relativistic systems.
+</p>
+
+<p>
+Within the paper's framework, event horizons and black holes are modeled as
+nontrivial cohomological obstructions to global invariant structure. Black holes
+therefore mark an obstruction to global consistency within the proposed model.
+</p>
+
+      <div class="links">
+        <a href="https://aadsystems.com/papers/Cohomological_Obstructions_to_Global_Consistency.pdf"
+           data-paper-title="Cohomological Obstructions to Global Consistency: Event Horizons, Black Holes, and Obstructions to Global Extension" data-paper-group="Mathematics" data-paper-tags="Cohomology|Descent" data-paper-meta="Cohomology · global consistency"
+           target="_blank" rel="noopener">
+           Read Paper
+        </a>
+      </div>
+    </div>
+<div class="card paper" style="border:1px solid rgba(176,200,255,0.35);">
+  <h4>
+    Stacks and Higher-Categorical Structures
+<span class="badge">Higher Category · Descent Theory · Cohomology</span>
+  </h4>
+
+  <p>
+    Higher-categorical framework for local-to-global compatibility using stacks and higher gauge structure.
+  </p>
+
+  <p>
+    Extends local structures from sheaves to stacks, capturing higher-order compatibility and gluing.<br>
+    Introduces higher cohomological obstructions governing global invariant structure across overlapping regimes.
+  </p>
+
+  <div class="links">
+    <a href="https://aadsystems.com/papers/Stacks_and_Higher_Categorical_Structures.pdf" data-paper-title="Stacks and Higher-Categorical Structures: Descent, Coherence, and Cohomological Obstructions" data-paper-group="Mathematics" data-paper-tags="Cohomology|Descent" data-paper-meta="Higher categories · descent"
+       target="_blank" rel="noopener">
+       Read Paper
+    </a>
+  </div>
+</div>
+
+    <!-- COHOMOLOGICAL FIELD THEORY -->
+    <div class="card paper" style="border:1px solid rgba(176,200,255,0.35);">
+      <h4>
+        Cohomological Field Theory
+        <span class="badge">Geometry · Cohomology · Field Theory</span>
+      </h4>
+      <p>Local Sections and Global Compatibility over Structured Spaces</p>
+      <p>A local-to-global framework using sections, compatibility conditions, and cohomological obstructions.</p>
+      <div class="links">
+        <a href="papers/cohomological_field_theory.html" data-paper-title="Cohomological Field Theory: Local Sections and Global Compatibility over Structured Spaces" data-paper-group="Mathematics" data-paper-tags="Semantics|Cohomology|Descent" data-paper-meta="Field theory · cohomology · descent" target="_blank" rel="noopener noreferrer">Read Paper →</a>
+      </div>
+    </div>
+  </div>
+
+
+</section>
+
+   <!-- ALGEBRAIC GEOMETRY & LIE THEORY -->
+  <section class="section">
+    <h3>Continuous Symmetry & Structural Invariance</h3>
+
+    <p>
+This work establishes the structural origin of invariance in continuous systems.
+Lie algebras arise from continuous symmetry under the stated hypotheses,
+providing algebraic structure for physical and geometric invariants.  
+</p>
+
+    <div class="card paper" style="margin-top: 18px;">
+<h4>
+The Inevitability of Lie Algebras from Continuous Symmetry
+        <span class="badge">Continuous Invariance</span>
+      </h4>
+
+      <p>
+        This paper establishes the structural inevitability of Lie algebras
+        from continuous symmetry principles and explores a renormalization-group
+        analogue within categorical and geometric frameworks.
+      </p>
+
+      <p style="color:var(--accent2); font-weight:500;">
+Investigates the algebraic structure associated with continuous symmetry.
+</p>
+
+      <div class="links">
+  <a href="https://aadsystems.com/papers/Inevitability_of_Lie_Algebras_from_Continuous_Symmetry_and_Its_Renormalization_Group_Analogue.pdf"
+     target="_blank"
+     rel="noopener">
+     Read the Inevitability of Lie Algebras Paper
+  </a>
+</div>
+    </div>
+  </section>
+
+  <!-- SRRC ANNOUNCEMENT -->
+  <section class="section" id="srrc-layer">
+  <h3>New Paper Release · 2026</h3>
+
+    <div class="card paper" style="margin-top: 18px;">
+<h4>Special Relativity Regime Compiler (SRRC)</h4>
+      <p>
+  A reduced instruction set formulation of relativistic invariance,
+  in which invariant physical quantities are computed as the output of a finite transformation system.
+  This work isolates the invariant algebra of Special Relativity by
+  factoring observational space under Lorentz action and expressing
+  invariant structure through categorical projection.
+</p>
+
+<p style="color:var(--accent2); font-weight:500;">
+  SRRC expresses relativistic physics as an executable transformation system,
+  establishing a compiler-level formulation of physical law.
+</p>
+<p style="color:var(--muted); max-width:720px;">
+  SRRC investigates the computational formulation of Special Relativity.
+The paper specifies the mathematical model and its scope.
+</p>
+
+      <p>
+        The invariant kernel reduces to the Minkowski quadratic form in the
+        single-event case and to Gram matrix generators in the multi-event regime.
+      </p>
+      <p style="color:var(--accent2); font-weight:500;">
+Relativistic physics is expressed as an executable transformation system whose outputs are invariant under observer change.
+</p>
+
+      <div class="links">
+        <a href="https://aadsystems.com/papers/Special_Relativity_Regime_Compiler__SRRC_.pdf"
+           target="_blank" rel="noopener">
+           Read the SRRC Paper (PDF)
+        </a>
+      </div>
+    </div>
+  </section>
+<!-- EXECUTABLE RESEARCH SYSTEMS -->
+<section class="section" id="executable-research">
+
+  <h3>Executable Research Systems</h3>
+
+  <p style="color:var(--accent2); font-weight:500;">
+    Selected mathematical and computational research projects.
+  </p>
+
+  <p style="max-width:760px;">
+    The papers below address gauge theory, quantum field theory, relativity,
+    and related mathematical and computational questions.
+  </p>
+
+  <div class="grid" style="margin-top:18px;">
+
+    <!-- GAUGE / COHOMOLOGY -->
+    <div class="card paper">
+      <h4>
+        Gauge Theory as Cohomological Obstruction
+        <span class="badge">FOUNDATION · Cohomology · Gauge</span>
+      </h4>
+
+      <p>
+Models gauge systems as constraint structures in which global consistency depends
+on the absence of structural obstruction.
+</p>
+
+<p style="color:var(--muted);">
+Identifies failure modes in physical and mathematical systems as limits of global consistency,
+providing a unified framework for detecting structural breakdown.
+</p>
+
+      <p style="color:var(--accent2); font-weight:500;">
+        Defines obstruction as the condition for global consistency.
+      </p>
+
+      <div class="links">
+        <a href="https://aadsystems.com/papers/gauge_obstruction.pdf" target="_blank">Read Paper</a>
+      </div>
+    </div>
+
+    <!-- QFT -->
+    <div class="card paper">
+      <h4>
+        A Structural Formulation of Quantum Field Theory
+        <span class="badge">QFT · Symmetry · Invariance</span>
+      </h4>
+
+      <p>
+Studies the mathematical relationships among fields, symmetry and observables.
+</p>
+
+<p style="color:var(--muted);">
+Examines local field configurations and global consistency conditions.
+</p>
+
+      <p style="color:var(--accent2); font-weight:500;">
+        Fields, symmetry and observables.
+      </p>
+
+      <div class="links">
+        <a href="https://aadsystems.com/papers/A_Structural_Formulation_of_Quantum_Field_Theory.pdf" target="_blank">Read Paper</a>
+      </div>
+    </div>
+
+    <!-- EINSTEIN EQUATIONS -->
+    <div class="card paper">
+      <h4>
+        Einstein Equations as Global Constraint Laws
+        <span class="badge">Relativity · Geometry</span>
+      </h4>
+
+      <p>
+        Interprets curvature as a global consistency condition arising from
+        local geometric structure.
+      </p>
+
+      <p style="color:var(--accent2); font-weight:500;">
+        Curvature encodes global admissibility.
+      </p>
+
+      <div class="links">
+        <a href="https://aadsystems.com/papers/einstein_equations.pdf" target="_blank">Read Paper</a>
+      </div>
+    </div>
+
+    <!-- GEOMETRY COMPILER -->
+    <div class="card paper">
+      <h4>
+        Einstein Geometry Compiler
+        <span class="badge">COMPILER · Execution</span>
+      </h4>
+
+      <p>
+        A compiler-level system translating geometric theory into executable
+        constraint evaluation under curvature.
+      </p>
+
+      <p style="color:var(--accent2); font-weight:500;">
+        Transforms geometry into deterministic execution.
+      </p>
+
+      <div class="links">
+        <a href="https://aadsystems.com/papers/einstein_geometry_compiler.pdf" data-paper-title="Einstein Geometry Compiler" data-paper-group="Physics" data-paper-tags="Relativity|Compilers" data-paper-meta="Einstein geometry · compiler" target="_blank">Read Paper</a>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+  
+<!-- FORMAL LOGIC & COMPUTATION -->
+<section class="section">
+  <h3>Formal Logic & Computation</h3>
+
+  <p>
+    AAD Systems develops production software systems grounded in original research in logic, compiler theory, runtime semantics, and executable formal methods.
+  </p>
+
+  <div class="card" style="margin-top: 18px;">
+    <h4>Executable Gödel Encodings for Deterministic Logic Systems</h4>
+
+    <p>
+      This paper introduces a canonical method for embedding logical
+      expressions into executable computational structures using
+      Gödel numbering. The work forms the logical foundation for the
+      VERIX verification infrastructure.
+    </p>
+
+    <div class="links">
+      <a href="https://aadsystems.com/papers/godel_runtime_paper.pdf"
+   target="_blank" rel="noopener">
+   Read the Executable Gödel Encodings Paper
+</a>
+    </div>
+  </div>
+</section>
+  <!-- RELATIVITY & OBSERVATION -->
+  <section class="section">
+    <h3>Relativity, Observation & Semantic Physics</h3>
+
+    <p>
+  AAD Systems develops original physical theory centered on relativity,
+  observation, and regime structure. These works treat physical theories
+  as syntactic presentations whose invariant structure emerges
+  under observer transformation, rather than from metric form alone.
+</p>
+     <!-- SELECTED RELATIVITY PAPERS -->
+        <div style="margin-top: 36px;" id="papers">
+      <h3 style="margin-top: 36px;">
+        Selected Compiler and Verification Systems
+      </h3>
+
+<p style="color: var(--muted); max-width: 760px;">
+The systems below address policy compilation, verification and computational
+applications.
+</p>
+
+  <!-- AEGON POLICY COMPILER -->
+  <div class="card">
+    <h3>AEGON Policy Compiler <span>Specification</span></h3>
+<p>
+Formal compiler mapping failure semantics into executable policy structures.
+</p>
+    <div class="links">
+      <a href="https://aadsystems.com/papers/The_AEGON_Policy_Compiler.pdf" target="_blank">Paper</a>
+    </div>
+  </div>
+
+  <!-- VERIX CORE -->
+  <div class="card">
+    <h3>VERIX Core <span>Verification Engine</span></h3>
+<p>
+Deterministic verification engine ensuring structural correctness of execution logic.
+</p>
+    <div class="links">
+      <a href="https://blah161.github.io/godel-numbering/docs/verix-pricing.html">Pricing</a>
+    </div>
+  </div>
+
+  <!-- FUTURE SYSTEMS -->
+<div class="card">
+  <h4>Transformer Algebra Compiler <span class="badge">Planned</span></h4>
+
+  <p>
+    A compiler implementation of the Transformer Algebra framework, lowering
+    typed transformer architectures from TIR into executable backend
+    representations while preserving the semantic contracts established by
+    the formal system.
+  </p>
+
+  <p style="color:var(--muted);">
+    Intended for transformer and LLM architectures, with certified source
+    transformations, backend lowering, and explicit numerical correctness
+    obligations.
+  </p>
+</div>
+
+  <div class="card">
+  <h4>CMOS Silicon Compiler <span class="badge">Research</span></h4>
+
+  <p>
+    Research into circuit synthesis and mathematical models of CMOS realization.
+  </p>
+
+  <div class="links">
+    <a href="https://aadsystems.com/papers/CMOS_Silicon_Algebra.pdf"
+       target="_blank"
+       rel="noopener noreferrer">
+      Foundational Paper
+    </a>
+  </div>
+</div>
+
+</div>
+
+  </section>
+</details>
+
+  <!-- RESEARCH BIBLIOGRAPHY -->
+  <section class="section" id="research-bibliography" style="max-width:900px; scroll-margin-top:90px;">
+    <div class="card" style="padding:28px 32px; border:1px solid rgba(138,180,255,0.25);">
+      <h3 style="margin:0 0 12px; color:#ffffff; text-transform:none; letter-spacing:-0.02em; font-size:1.5rem;">AAD Systems Research Bibliography</h3>
+      <p>A subject-organized reference to the mathematical, physical, and computational research underlying AAD Systems, with direct links to individual papers.</p>
+      <div class="links"><a href="research_bibliography.html">Browse Research Bibliography →</a></div>
+    </div>
+  </section>
+
+</main>
+  <footer>
+
+  <div style="margin-bottom:10px; font-weight:600; letter-spacing:0.08em;">
+    AAD SYSTEMS™ · SYSTEMS LAB
+  </div>
+
+  <div style="margin-bottom:14px; color: var(--muted);">
+    Deterministic Compilers · Semantic Infrastructure · Mathematical Systems
+  </div>
+
+  <div style="margin-bottom:14px;">
+    </div>
+  
+
+<div style="margin-bottom:14px;">
+  <a href="#research-program">Research</a>
+  <a href="#systems">Systems</a>
+  <a href="#papers">Papers</a>
+  <a href="mailto:adrian@aadsystems.com">Contact</a>
+  <a href="https://aadsystems.com" target="_blank">Main Site</a>
+</div>
+
+<div style="margin-bottom:14px; color: var(--muted);">
+  Contact: <a href="mailto:adrian@aadsystems.com">adrian@aadsystems.com</a>
+</div>
+
+  <div style="color: var(--faint); font-size:0.85rem;">
+    © 2026 AAD Systems™ · Independent Research Laboratory
+  </div>
+
+</footer>
+  <!-- Default Statcounter code for AAD Systems
+https://www.aadsystems.com/ -->
+<script type="text/javascript">
+var sc_project=13145601; 
+var sc_invisible=1; 
+var sc_security="716b4ba2"; 
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  const sections = [
+    { id: "sft-layer", link: 0 },
+    { id: "cohomology-layer", link: 1 },
+    { id: "srrc-layer", link: 2 }
+  ];
+
+  const navLinks = document.querySelectorAll(".stack-nav a");
+
+    function updateActiveLayer(){
+    let scrollPos = window.scrollY + window.innerHeight * 0.3;
+
+    for (let i = sections.length - 1; i >= 0; i--) {
+      const section = sections[i];
+      const el = document.getElementById(section.id);
+      if(!el) return;
+
+      if(scrollPos >= el.offsetTop){
+        navLinks.forEach(link => link.classList.remove("active"));
+        navLinks[section.link].classList.add("active");
+      }
+    }
+  }
+
+  window.addEventListener("scroll", updateActiveLayer);
+  updateActiveLayer();
+
+});
+</script>
+
+
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js"
+async></script>
+<noscript><div class="statcounter"><a title="Web Analytics"
+href="https://statcounter.com/" target="_blank"><img
+class="statcounter"
+src="https://c.statcounter.com/13145601/0/716b4ba2/1/"
+alt="Web Analytics"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+
+<script>
+
+function updateClock(){
+  const now = new Date().toISOString().substring(0,19);
+  document.getElementById("lab-clock").textContent = now + "Z";
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+// AAD catalog: index.html is the source of paper links, metadata and system status.
+// First appearance defines order; duplicate local paper URLs are one paper.
+function readAADCatalog(doc, sourceURL) {
+  const source = new URL(sourceURL);
+  const isSite = u => u.origin === source.origin ||
+    ['aadsystems.com','www.aadsystems.com'].includes(u.hostname.toLowerCase());
+  const normalizeText = s => (s || '').replace(/\s+/g,' ').trim();
+  const papers = new Map();
+  for (const link of doc.querySelectorAll('a[href]')) {
+    let u; try { u = new URL(link.getAttribute('href'), source); } catch { continue; }
+    if (!isSite(u) || !/^https?:$/.test(u.protocol)) continue;
+    const isPDF = /\/papers\/.+\.pdf$/i.test(u.pathname);
+    const isRegisteredHTML = /\/papers\/.+\.html$/i.test(u.pathname) && !!link.dataset.paperTitle;
+    if (!isPDF && !isRegisteredHTML) continue;
+    const key = u.pathname; // case-sensitive Git filenames; ignore query/hash
+    const href = new URL(u.pathname,source).href;
+    const card = link.closest('.card, article');
+    const heading = card && card.querySelector('.card-title,h3,h4');
+    const fallback = normalizeText(heading && heading.textContent) ||
+      decodeURIComponent(u.pathname.split('/').pop()).replace(/\.(pdf|html)$/i,'').replace(/_/g,' ');
+    const previous = papers.get(key);
+    const d = link.dataset;
+    if (!previous || (d.paperTitle && !previous.explicit)) {
+      const groups = ['Mathematics','Physics','Applications'];
+      const group = groups.includes(d.paperGroup) ? d.paperGroup : 'Unclassified';
+      papers.set(key,{href,title:normalizeText(d.paperTitle || fallback),group,
+        tags:(d.paperTags || '').split('|').map(normalizeText).filter(Boolean),
+        meta:normalizeText(d.paperMeta || ''),explicit:!!d.paperTitle});
+    }
+  }
+  const systems = new Map();
+  for (const row of doc.querySelectorAll('tr[data-system-kind]')) {
+    const cells = row.cells;
+    if (cells.length < 2) continue;
+    const name=normalizeText(cells[0].textContent), status=normalizeText(cells[1].textContent).toUpperCase();
+    const kind=row.dataset.systemKind;
+    if (!name || !['compiler','application'].includes(kind)) continue;
+    let href=new URL(row.dataset.systemHref || '#systems-console',source).href;
+    if (!/^https?:/.test(href)) href=new URL('#systems-console',source).href;
+    systems.set(name,{name,kind,status,href,portfolio:row.dataset.systemPortfolio || "",description:row.dataset.systemDescription || kind,
+      active:['ONLINE','ACTIVE','OPERATIONAL'].includes(status)});
+  }
+  return {papers:[...papers.values()],systems:[...systems.values()]};
+}
+function aadCounts(catalog) {
+  const count = predicate => { const all=catalog.systems.filter(predicate); return {total:all.length,active:all.filter(s=>s.active).length}; };
+  return {papers:catalog.papers.length,compilers:count(s=>s.kind==='compiler'),applications:count(s=>s.kind==='application'),aegon:count(s=>s.kind==='application' && s.portfolio==='aegon')};
+}
+function updateSiteCounts(){
+  const catalog=readAADCatalog(document,window.location.href);
+  const counts=aadCounts(catalog);
+  document.querySelectorAll('[data-site-count]').forEach(el=>{
+    const key=el.dataset.siteCount;
+    el.textContent=key==='papers' ? counts.papers+' LINKED PAPERS' :
+      key==='aegon' ? counts.aegon.active+' OF '+counts.aegon.total+' DEPLOYED' :
+      counts[key].active+' ACTIVE / '+counts[key].total+' CATALOGUED';
+  });
+  const systems=new Map(catalog.systems.map(s=>[s.name,s]));
+  document.querySelectorAll('[data-system-status]').forEach(el=>{
+    const s=systems.get(el.dataset.systemStatus);
+    if (!s) return;
+    el.textContent=s.active?'ACTIVE':s.status;
+    el.classList.remove('active','research','dev');
+    el.classList.add(s.active?'active':s.status==='RESEARCH'?'research':'dev');
+  });
+}
+updateSiteCounts();
+
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const sections = document.querySelectorAll("section[id]");
+  const links = document.querySelectorAll("#floating-nav a");
+
+  function updateNav() {
+    let current = "";
+
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= 120 && rect.bottom >= 120) {
+        current = section.id;
+      }
+    });
+
+    links.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === "#" + current) {
+        link.classList.add("active");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", updateNav);
+  updateNav();
+});
+</script>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".section, .card").forEach(el => {
+  el.classList.add("fade-in");
+  observer.observe(el);
+});
+</script>
+<script>
+function arbReferenceResult(scenario){
+ const strike=4500,forward=4505,put=95,call=scenario==="violation"?120:100;
+ const required=forward-strike,observed=call-put,discrepancy=observed-required;
+ return {strike,forward,put,call,required,observed,discrepancy,initialCredit:observed,terminalPayoff:strike-forward};
+}
+function renderArbReference(){
+ const result=arbReferenceResult(document.getElementById("arb-scenario").value);
+ const fmt=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+ for(const key of ["strike","forward","call","put","required","observed","discrepancy","initialCredit","terminalPayoff"]){
+   document.getElementById("arb-"+key).textContent=fmt(result[key]);
+ }
+ const violation=result.discrepancy>0;
+ document.getElementById("arb-status").textContent=violation?"Invariant violation detected":"Pricing invariant satisfied";
+ document.getElementById("arb-hedge").hidden=!violation;
+ document.getElementById("arb-consistent").hidden=violation;
+ document.getElementById("arb-net").textContent=fmt(result.initialCredit+result.terminalPayoff);
+}
+function openArbModal(){
+ const modal=document.getElementById("arb-modal");
+ document.getElementById("arb-scenario").value="violation";
+ renderArbReference();
+ if(!modal.open)modal.showModal();
+}
+
+function openSigmaModal(){
+  document.getElementById("sigma-modal").style.display = "flex";
+}
+
+function closeSigmaModal(){
+  document.getElementById("sigma-modal").style.display = "none";
+}
+
+function closeArbModal(){
+  document.getElementById("arb-modal").close();
+}
+
+
+</script>
+<!-- AEGON PRICING ARBITRAGE MODAL -->
+<style>
+#arb-modal::backdrop{background:rgba(5,10,25,.85);backdrop-filter:blur(6px)}
+#arb-modal [hidden]{display:none!important}
+#arb-modal dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;margin:14px 0}
+#arb-modal dt,#arb-modal dd{margin:0}
+#arb-modal dd{text-align:right;font-variant-numeric:tabular-nums}
+#arb-modal button:focus-visible,#arb-modal select:focus-visible{outline:2px solid #b0ffcf;outline-offset:3px}
+</style>
+<dialog id="arb-modal" aria-labelledby="arb-title" style="box-sizing:border-box;width:calc(100% - 32px);max-width:620px;max-height:calc(100% - 32px);overflow:auto;margin:auto;background:#101d28;color:var(--text);border:1px solid #719b8e;border-radius:12px;padding:clamp(16px,4vw,26px);box-shadow:0 0 40px rgba(176,255,207,.15);">
+  <p style="color:#b0ffcf;font-size:.8rem;letter-spacing:.08em;margin:0 0 8px;">AEGON PRICING · MATHEMATICAL DEMONSTRATION</p>
+  <h2 id="arb-title" style="font-size:1.45rem;margin:0 0 12px;">Deterministic Arbitrage Construction</h2>
+  <label for="arb-scenario" style="display:block;font-weight:600;margin-bottom:6px;">Select a reference scenario</label>
+  <select id="arb-scenario" onchange="renderArbReference()" style="box-sizing:border-box;width:100%;font:inherit;padding:10px;border:1px solid #719b8e;border-radius:6px;background:#142b30;color:var(--text);">
+    <option value="consistent">Consistent pricing structure</option>
+    <option value="violation" selected>Put-call parity violation</option>
+  </select>
+  <dl style="color:var(--muted);">
+    <dt>Strike price</dt><dd id="arb-strike"></dd>
+    <dt>Forward delivery price</dt><dd id="arb-forward"></dd>
+    <dt>Call premium</dt><dd id="arb-call"></dd>
+    <dt>Put premium</dt><dd id="arb-put"></dd>
+    <dt>Required parity difference (F − K)</dt><dd id="arb-required"></dd>
+    <dt>Observed premium difference (C − P)</dt><dd id="arb-observed"></dd>
+  </dl>
+  <section aria-live="polite" style="border-top:1px solid var(--line);padding-top:14px;">
+    <p style="margin:0;color:var(--muted);">Structural pricing discrepancy</p>
+    <p style="color:#b0ffcf;font-size:1.7rem;font-weight:700;margin:3px 0 8px;"><span id="arb-discrepancy"></span> points</p>
+    <strong id="arb-status"></strong>
+    <div id="arb-hedge" style="margin-top:12px;">
+      <p style="margin:0 0 6px;font-weight:600;">Constructed hedge</p>
+      <ul style="padding-left:22px;margin:0 0 10px;"><li>Sell call</li><li>Buy put</li><li>Enter long forward at the stated delivery price</li></ul>
+      <dl><dt>Initial premium credit</dt><dd id="arb-initialCredit"></dd><dt>Constant terminal payoff</dt><dd id="arb-terminalPayoff"></dd></dl>
+      <p style="color:#b0ffcf;font-weight:700;">Model-implied net gain: <span id="arb-net"></span> points</p>
+    </div>
+    <p id="arb-consistent" hidden>No put-call parity discrepancy identified in this reference scenario.</p>
+  </section>
+  <p style="font-size:.83rem;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;">Illustrative reference prices only. Assumes matched European options and forward with the same underlying, maturity and units, unit discount factor, zero initial forward value, and frictionless execution with no costs or margin constraints. Not live market data, an executable quote or a guaranteed real-world return.</p>
+  <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+    <a href="https://aegon-pricing.onrender.com/" target="_blank" rel="noopener">Open AEGON Pricing →</a>
+    <button type="button" onclick="closeArbModal()" style="font:inherit;padding:8px 14px;border:1px solid #719b8e;border-radius:6px;background:none;color:var(--text);cursor:pointer;">Close</button>
+  </div>
+</dialog>
+
+<!-- AEGON INDUSTRY REFERENCE USE CASE DIALOGS -->
+<dialog id="aegon-case-core" class="aegon-case-dialog" aria-labelledby="aegon-case-core-title">
+  <p class="case-kicker">AEGON Core · 2024 · Industry reference</p>
+  <h2 id="aegon-case-core-title">When Infrastructure Failure Cascades</h2>
+  <p>In July 2024, a CrowdStrike configuration update caused widespread Windows system failures and disrupted airline operations.</p>
+  <div class="case-impact">
+    <strong class="case-metric">$380 million</strong>
+    <p><strong>Estimated direct revenue impact at Delta Air Lines</strong></p>
+    <p>Delta reported approximately 7,000 cancelled flights over five days and about $170 million in additional operating expenses. Fuel expense was about $50 million lower than it otherwise would have been.</p>
+  </div>
+  <h3>Where AEGON Core adds value</h3>
+  <p>AEGON Core can classify supplied infrastructure conditions into failure classes, including cascading failures and recovery-related conditions. This supports structured diagnosis and prioritization of investigation.</p>
+  <h3>Documented sources</h3>
+  <ul>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/27904/000002790425000004/dal-20241231.htm" target="_blank" rel="noopener">Delta Air Lines — 2024 Form 10-K ↗</a></li>
+    <li><a href="https://www.crowdstrike.com/content/dam/crowdstrike/www/en-us/wp/2024/08/Executive-Summary_Root-Cause-Analysis_Channel-File-291.pdf" target="_blank" rel="noopener">CrowdStrike — root cause analysis ↗</a></li>
+  </ul>
+  <p class="case-limit">This is a historical industry reference, not a customer result. AEGON Core has not been tested on Delta’s incident telemetry or demonstrated prevention of this outage.</p>
+  <div class="case-actions">
+    <a href="https://aegon-core.onrender.com/" target="_blank" rel="noopener">Open AEGON Core →</a>
+    <form method="dialog"><button type="submit" class="case-close" autofocus>Close</button></form>
+  </div>
+</dialog>
+
+<dialog id="aegon-case-pricing" class="aegon-case-dialog" aria-labelledby="aegon-case-pricing-title">
+  <p class="case-kicker">AEGON Pricing · 2020 · Industry reference</p>
+  <h2 id="aegon-case-pricing-title">When Financial Pricing Relationships Break Down</h2>
+  <p>In March 2020, demand for US dollars drove sharp dislocations in the EUR/USD FX swap market.</p>
+  <div class="case-impact">
+    <strong class="case-metric">644 basis points</strong>
+    <p><strong>Peak overnight EUR/USD FX swap funding basis on March 17, 2020</strong></p>
+    <p>The ECB allocated $112 billion in US dollar liquidity across two operations on March 18. This was liquidity support, not a loss or an arbitrage profit.</p>
+  </div>
+  <h3>Where AEGON Pricing adds value</h3>
+  <p>AEGON Pricing provides a mathematical framework for identifying discrepancies in specified pricing relationships and assessing whether a constructed trade is admissible under declared assumptions. Funding, transaction costs and execution constraints matter when assessing realizability.</p>
+  <h3>Documented sources</h3>
+  <ul>
+    <li><a href="https://www.ecb.europa.eu/press/economic-bulletin/focus/2020/html/ecb.ebbox202005_01~4a2c044d31.en.html" target="_blank" rel="noopener">European Central Bank — Economic Bulletin, 2020 ↗</a></li>
+  </ul>
+  <p class="case-limit">This is a historical industry reference, not a customer result or a claim that the funding basis was a risk-free realizable profit. AEGON Pricing has not been validated on this historical episode.</p>
+  <div class="case-actions">
+    <a href="https://aegon-pricing.onrender.com/" target="_blank" rel="noopener">Open AEGON Pricing →</a>
+    <form method="dialog"><button type="submit" class="case-close" autofocus>Close</button></form>
+  </div>
+</dialog>
+
+<dialog id="aegon-case-real-estate" class="aegon-case-dialog" aria-labelledby="aegon-case-real-estate-title">
+  <p class="case-kicker">AEGON Real Estate · 2024 · Industry reference</p>
+  <h2 id="aegon-case-real-estate-title">When Real Estate Capital Structures Fail</h2>
+  <p>The mortgage backing the BWAY 2015-1740 Mortgage Trust was liquidated in 2024, following substantial tenant departures and deterioration in the property's financial position.</p>
+  <div class="case-impact">
+    <strong class="case-metric">$190.8 million</strong>
+    <p><strong>Realized loss to the mortgage trust</strong></p>
+    <p>Morningstar DBRS reported that only $117.2 million in net proceeds remained for the trust after servicing-related deductions, against an original transaction balance of $308 million.</p>
+  </div>
+  <h3>Where AEGON Real Estate adds value</h3>
+  <p>AEGON Real Estate enables comparison of modeled financing structures, refinancing alternatives, occupancy assumptions and liquidity constraints. The value is earlier mathematical examination of capital structure vulnerabilities under alternative scenarios.</p>
+  <h3>Documented sources</h3>
+  <ul>
+    <li><a href="https://dbrs.morningstar.com/research/434475/morningstar-dbrs-downgrades-and-discontinues-credit-rating-on-bway-2015-1740-mortgage-trust" target="_blank" rel="noopener">Morningstar DBRS — June 2024 rating action ↗</a></li>
+  </ul>
+  <p class="case-limit">This is a historical industry reference, not a customer result. No analysis of the actual transaction with AEGON Real Estate has been established, and loss avoidance is not claimed.</p>
+  <div class="case-actions">
+    <a href="https://aegon-real-estate.onrender.com/" target="_blank" rel="noopener">Open AEGON Real Estate →</a>
+    <form method="dialog"><button type="submit" class="case-close" autofocus>Close</button></form>
+  </div>
+</dialog>
+
+<dialog id="aegon-case-financial-engineering" class="aegon-case-dialog" aria-labelledby="aegon-case-financial-engineering-title">
+  <p class="case-kicker">AEGON Financial Engineering · 2022 · Industry reference</p>
+  <h2 id="aegon-case-financial-engineering-title">When Hedging and Collateral Structures Fail</h2>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;">
+    <button type="button" aria-controls="aegon-ltcm-reference" onclick="document.getElementById('aegon-ltcm-heading').focus();document.getElementById('aegon-ltcm-heading').scrollIntoView({block:'start',behavior:'instant'})" style="display:block;background:none;border:0;padding:0;margin:0;color:var(--accent2);font:inherit;font-size:.85rem;font-weight:650;text-align:left;cursor:pointer;">Also explore: Long-Term Capital Management (1998) ↓</button>
+    <form method="dialog" style="margin:0"><button type="submit" class="case-close" autofocus>Close</button></form>
+  </div>
+  <p>In autumn 2022, a sharp increase in UK government bond yields put leveraged liability-driven investment (LDI) strategies used by defined-benefit pension schemes under severe pressure. Falling bond prices triggered collateral and margin calls, forcing asset sales that intensified market strains.</p>
+  <div class="case-impact">
+    <strong class="case-metric">Over £70 billion</strong>
+    <p><strong>Estimated margin and collateral calls faced by LDI funds and pension schemes</strong></p>
+    <p>The Bank of England estimated these calls for the period from September 23 to October 14, 2022, and purchased £19.3 billion of government bonds to restore orderly market conditions. These amounts represent collateral demands and market intervention, not realized losses.</p>
+  </div>
+  <h3>Where AEGON Financial Engineering adds value</h3>
+  <p>AEGON Financial Engineering supports the construction and verification of modeled portfolios, hedges and financial constraints. It provides a mathematical environment for examining hedge exposures, collateral assumptions and liquidity constraints under modeled market stress before institutional decisions.</p>
+  <h3>Documented sources</h3>
+  <ul>
+    <li><a href="https://www.bankofengland.co.uk/financial-stability-report/2022/december-2022" target="_blank" rel="noopener">Bank of England — December 2022 Financial Stability Report ↗</a></li>
+    <li><a href="https://www.bankofengland.co.uk/news/2022/november/boe-demand-led-approach-to-unwind-recent-financial-stability-gilt-purchases" target="_blank" rel="noopener">Bank of England — November 2022 gilt purchase update ↗</a></li>
+  </ul>
+  <p class="case-limit">This is a historical industry reference, not a customer result. AEGON Financial Engineering has not been validated against the actual 2022 LDI portfolios, and prevention of the crisis has not been demonstrated.</p>
+  <section id="aegon-ltcm-reference" aria-labelledby="aegon-ltcm-heading" style="border-top:1px solid rgba(176,255,207,.45);padding-top:18px;margin:22px 0 18px;">
+    <p class="case-kicker">AEGON Financial Engineering · 1998 · Industry reference</p>
+    <h2 id="aegon-ltcm-heading" tabindex="-1">When Mathematical Risk Models Fail</h2>
+    <p><strong>Long-Term Capital Management (LTCM).</strong> In 1998, simultaneous market shocks exposed the vulnerability of a highly leveraged hedge fund. Widening credit spreads, unexpected correlations and deteriorating market liquidity undermined its portfolio and risk-model assumptions.</p>
+    <div class="case-impact">
+      <strong class="case-metric">Nearly 90%</strong>
+      <p><strong>Capital lost between January and September 1998</strong></p>
+      <p>The U.S. Government Accountability Office documented LTCM's near-collapse. A private consortium subsequently provided approximately $3.6 billion in new capital. The recapitalization amount was not a separate trading loss.</p>
+    </div>
+    <h3>Where AEGON Financial Engineering adds value</h3>
+    <p>AEGON Financial Engineering provides a framework for examining modeled leverage limits, portfolio exposures, hedge relationships and liquidity constraints under declared stress scenarios. A historically grounded reconstruction could test whether these mathematical constraints would have revealed vulnerabilities before the crisis.</p>
+    <h3>Documented sources</h3>
+    <ul>
+      <li><a href="https://www.gao.gov/assets/ggd-00-3.pdf" target="_blank" rel="noopener">U.S. GAO — Long-Term Capital Management investigation, October 1999 (PDF) ↗</a></li>
+      <li><a href="https://www.cftc.gov/sites/default/files/tm/tmhedgefundreport.htm" target="_blank" rel="noopener">President's Working Group — Hedge Funds, Leverage and the Lessons of LTCM, April 1999 ↗</a></li>
+    </ul>
+    <p class="case-limit">This is a historical industry reference, not a customer result. AEGON Financial Engineering has not been validated against LTCM's actual portfolio, and prevention of its collapse has not been demonstrated.</p>
+  </section>
+  <div class="case-actions">
+    <a href="https://aegon-financial-engineering.onrender.com/" target="_blank" rel="noopener">Open AEGON Financial Engineering →</a>
+    <form method="dialog"><button type="submit" class="case-close">Close</button></form>
+  </div>
+</dialog>
+
+<!-- SIGMA RUNTIME MODAL -->
+<div id="sigma-modal" onclick="closeSigmaModal()" style="
+  position:fixed;
+  inset:0;
+  background:rgba(5,10,25,0.85);
+  backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+">
+
+  <div onclick="event.stopPropagation()" style="
+    width:90%;
+    max-width:900px;
+    height:80vh;
+    background:#050a18;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 0 40px rgba(176,255,207,0.15);
+  ">
+
+    <iframe
+      src="https://sigma-runtime-demo.onrender.com"
+      style="width:100%; height:100%; border:none;">
+    </iframe>
+
+  </div>
+</div>
+
+<script>
+function revealArchive(){
+  let target;
+  try { target=document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { return; }
+  if(!target || !target.closest('details.aad-curated-archive')) return;
+  for(let p=target.parentElement;p;p=p.parentElement) if(p.matches('details.aad-curated-archive')) p.open=true;
+  target.scrollIntoView();
+}
+window.addEventListener('hashchange',revealArchive);
+window.addEventListener('load',revealArchive);
+</script>
+  </body>
+</html>
